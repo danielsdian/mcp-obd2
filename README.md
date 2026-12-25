@@ -1,53 +1,75 @@
+<img src="docs/assets/banner.png" alt="mcp-obd2: read-only OBD-II car telemetry over BLE" width="100%">
+
 # mcp-obd2
 
-Coletor Android e servidor MCP para telemetria OBD-II **somente leitura**, via adaptador Bluetooth LE.
+[![CI](https://github.com/danielsdian/mcp-obd2/actions/workflows/ci.yml/badge.svg)](https://github.com/danielsdian/mcp-obd2/actions/workflows/ci.yml)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
-> **Estado: planejamento.** Ainda não há código executável nem teste em carro. O que depende de medição está marcado como **a verificar**.
+Android collector and [Model Context Protocol](https://modelcontextprotocol.io) server for **read-only** OBD-II car telemetry over Bluetooth LE. The app reads the car through a BLE adapter, buffers offline and uploads over HTTPS; a self-hosted server stores the data in PostgreSQL so an assistant can turn trips into prioritized insights.
 
-## Overview (English)
+> **Status: early development.** Nothing here talks to a car yet. Anything that depends on measuring the real hardware is marked **to verify**.
 
-**mcp-obd2** pairs an Android collector with a self-hosted server: the app reads OBD-II data from a BLE adapter, buffers it offline and uploads it over HTTPS; the server stores it in PostgreSQL and exposes **read-only** [Model Context Protocol](https://modelcontextprotocol.io) tools so an assistant can turn trips into prioritized insights. Project status: planning. Documentation is in Portuguese.
+## What exists today
 
-## Como funciona
+| Part | Implemented | Not yet |
+| :---- | :---- | :---- |
+| [`android/`](android/README.md) | Command allow-list, PID and trouble code decoding (pure Kotlin) | App, BLE, buffer, upload |
+| [`server/`](server/README.md) | Ingest validation, alert rules, MCP server with two resources, database schema | HTTP ingest, storage, MCP tools, authentication, Docker |
+
+## How it works (planned)
 
 ```mermaid
 flowchart LR
-  car["Porta OBD-II"] --> adp["Adaptador BLE"]
-  adp <--> app["App Android<br/>coleta e buffer"]
-  app -- "HTTPS + token do aparelho" --> ing["Ingestão"]
-  subgraph vps["VPS (Docker, atrás de proxy reverso)"]
+  car["OBD-II port"] --> adp["BLE adapter"]
+  adp <--> app["Android app<br/>collect and buffer"]
+  app -- "HTTPS + device token" --> ing["Ingest"]
+  subgraph vps["VPS (Docker, behind a reverse proxy)"]
     ing --> db[("PostgreSQL")]
-    db --> mcp["Servidor MCP<br/>somente leitura"]
+    db --> mcp["MCP server<br/>read-only"]
   end
-  mcp <--> ai["Claude"]
+  mcp <--> ai["Assistant"]
 ```
 
-## Estrutura
+## Quick start
 
-| Pasta | Conteúdo |
+Requirements: Node.js 22+, JDK 17+ and Gradle 8.14+ for the Kotlin module.
+
+```bash
+git clone https://github.com/danielsdian/mcp-obd2.git
+cd mcp-obd2/server && npm ci && npm run check
+cd ../android && gradle check
+```
+
+Step by step, including the database tests: [Installation](docs/installation.md).
+
+## Documentation
+
+| Document | About |
 | :---- | :---- |
-| [`android/`](android/README.md) | App coletor em Kotlin |
-| [`server/`](server/README.md) | Ingestão, servidor MCP e esquema do banco |
-| [`docs/`](docs) | Arquitetura, plano, OBD-II, dados, MCP e segurança |
+| [Installation](docs/installation.md) | Set up, run and test |
+| [Testing](docs/testing.md) | What is tested, where, and the CI jobs |
+| [Architecture](docs/architecture.md) | Components, flow and trade-offs |
+| [Plan](docs/plan.md) | Phases and next steps |
+| [OBD-II](docs/obd2.md) | Adapters, PIDs, polling and allowed commands |
+| [Data format](docs/data-format.md) | Upload contract and database |
+| [MCP](docs/mcp.md) | Tools, resources, prompts and thresholds |
+| [Interfaces](docs/INTERFACES.md) | Generated reference of what the server exposes |
+| [Security and privacy](docs/security-and-privacy.md) | Rules for the car, the server and the data |
+| [Assurance case](ASSURANCE_CASE.md) | Threats and how each one is handled |
+| [Decisions](docs/adr/README.md) | Architecture decision records |
+| [Roadmap](ROADMAP.md), [Changelog](CHANGELOG.md) | Where the project is going and what changed |
 
-## Documentação
+## Project rules
 
-- [Arquitetura](docs/arquitetura.md)
-- [Plano em fases](docs/plano.md)
-- [Adaptadores, PIDs e polling](docs/obd2.md)
-- [Formato de dados](docs/dados.md)
-- [Tools, resources e prompts do MCP](docs/mcp.md)
-- [Segurança e privacidade](docs/seguranca.md)
+- Read-only: no UDS and no writes to the car.
+- No interaction while driving: collect in the background, analyse afterwards.
+- No real data in the repository (trip logs, VIN, location, tokens, domains).
+- OBD-II does not see everything: noise, suspension, brakes and leaks do not show up in PIDs.
 
-## Regras do projeto
+## Contributing and security
 
-- Somente leitura: nada de UDS nem de escrita no carro.
-- Sem interação enquanto dirige: coleta em segundo plano, análise depois.
-- Nenhum dado real no repositório (CSV, VIN, localização, tokens, domínios).
-- OBD-II não enxerga tudo: ruído, suspensão, freios e vazamentos não aparecem diretamente nos PIDs.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
 
-## Licença
+## License
 
-[AGPL-3.0](LICENSE).
-
-O mantenedor quer poder oferecer também uma licença comercial no futuro (licenciamento duplo). Por isso, contribuições externas só poderão ser aceitas com um CLA (acordo de licença de contribuidor), que ainda não existe.
+[AGPL-3.0](LICENSE). The maintainer wants to be able to offer a commercial license as well (dual licensing), so external contributions can only be accepted with a contributor license agreement (CLA), which does not exist yet.

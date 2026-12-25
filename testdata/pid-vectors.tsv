@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Daniel Sterzeck Dian
+# Fictitious Mode 01 responses shared by the Kotlin and TypeScript tests.
+# pid<TAB>response bytes<TAB>decoded value<TAB>unit
+04	41 04 80	50.196	%
+0C	41 0C 1A F8	1726	rpm
+0D	41 0D 3C	60	km/h
+11	41 11 FF	100	%
+06	41 06 80	0	%
+07	41 07 90	12.5	%
+0B	41 0B 63	99	kPa
+0E	41 0E 90	8	deg
+10	41 10 01 F4	5	g/s
+42	41 42 36 B0	14	V
+05	41 05 7B	83	°C
+0F	41 0F 41	25	°C
+2F	41 2F 33	20	%
+46	41 46 3C	20	°C
+52	41 52 45	27.059	%
+5C	41 5C 82	90	°C

@@ -1,4 +1,6 @@
--- Esquema proposto para o MVP.
+-- SPDX-License-Identifier: AGPL-3.0-only
+-- Copyright (C) 2026 Daniel Sterzeck Dian
+-- Proposed schema for the MVP.
 
 create table device (
   id          bigint generated always as identity primary key,

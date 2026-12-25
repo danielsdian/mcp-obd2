@@ -1,63 +1,63 @@
-# Adaptadores, PIDs e polling
+# Adapters, PIDs and polling
 
-Veículo de referência: Jeep Renegade 1.8 2015/2016 automático.
+Reference vehicle: Jeep Renegade 1.8, 2015/2016, automatic.
 
-## Adaptadores
+## Adapters
 
-| Adaptador | Uso | A verificar |
+| Adapter | Use | To verify |
 | :---- | :---- | :---- |
-| Vgate iCar Pro BLE 4.0 | Principal | UUIDs de serviço e característica GATT (ex.: com nRF Connect), taxa real, modo de repouso |
-| Engie (branco) | Reserva | Se responde a comandos ELM327 fora do app original |
+| Vgate iCar Pro BLE 4.0 | Main | GATT service and characteristic UUIDs (for example with nRF Connect), real rate, sleep mode |
+| Engie (white) | Spare | Whether it answers ELM327 commands outside its original app |
 
-Em BLE o app conecta direto por GATT, normalmente sem parear nas configurações do Android.
+With BLE the app connects directly over GATT, usually without pairing in Android settings.
 
-O adaptador pode continuar energizado com o carro desligado. Até medir o consumo, retire-o se o carro for ficar parado por dias.
+The adapter may stay powered with the car off. Until its consumption is measured, unplug it if the car will sit for days.
 
-## PIDs padrão (Mode 01, SAE J1979)
+## Standard PIDs (Mode 01, SAE J1979)
 
-`A` e `B` são os bytes de dados da resposta. Nem todo PID é suportado pela ECU: o app lê os mapas de suporte (`0100`, `0120`, `0140`) antes.
+`A` and `B` are the data bytes of the response. Not every PID is supported by the engine computer: the app reads the support maps (`0100`, `0120`, `0140`) first.
 
-| PID | Grandeza | Fórmula | Unidade | Grupo |
+| PID | Quantity | Formula | Unit | Group |
 | :---- | :---- | :---- | :---- | :---- |
-| `04` | Carga calculada | A × 100 / 255 | % | rápido |
-| `0C` | Rotação | (256A + B) / 4 | rpm | rápido |
-| `0D` | Velocidade | A | km/h | rápido |
-| `11` | Borboleta | A × 100 / 255 | % | rápido |
-| `06` | Fuel trim curto, banco 1 | A × 100 / 128 − 100 | % | médio |
-| `07` | Fuel trim longo, banco 1 | A × 100 / 128 − 100 | % | médio |
-| `0B` | Pressão no coletor | A | kPa | médio |
-| `0E` | Avanço de ignição | A / 2 − 64 | ° | médio |
-| `10` | Fluxo de ar (MAF) | (256A + B) / 100 | g/s | médio |
-| `42` | Tensão do módulo | (256A + B) / 1000 | V | médio |
-| `05` | Temperatura do arrefecimento | A − 40 | °C | lento |
-| `0F` | Temperatura do ar de admissão | A − 40 | °C | lento |
-| `2F` | Nível de combustível | A × 100 / 255 | % | lento |
-| `46` | Temperatura ambiente | A − 40 | °C | lento |
-| `52` | Etanol no combustível | A × 100 / 255 | % | lento |
-| `5C` | Temperatura do óleo | A − 40 | °C | lento |
+| `04` | Calculated load | A × 100 / 255 | % | fast |
+| `0C` | Engine speed | (256A + B) / 4 | rpm | fast |
+| `0D` | Vehicle speed | A | km/h | fast |
+| `11` | Throttle | A × 100 / 255 | % | fast |
+| `06` | Short term fuel trim, bank 1 | A × 100 / 128 − 100 | % | medium |
+| `07` | Long term fuel trim, bank 1 | A × 100 / 128 − 100 | % | medium |
+| `0B` | Intake manifold pressure | A | kPa | medium |
+| `0E` | Timing advance | A / 2 − 64 | ° | medium |
+| `10` | Mass air flow | (256A + B) / 100 | g/s | medium |
+| `42` | Control module voltage | (256A + B) / 1000 | V | medium |
+| `05` | Coolant temperature | A − 40 | °C | slow |
+| `0F` | Intake air temperature | A − 40 | °C | slow |
+| `2F` | Fuel level | A × 100 / 255 | % | slow |
+| `46` | Ambient temperature | A − 40 | °C | slow |
+| `52` | Ethanol in the fuel | A × 100 / 255 | % | slow |
+| `5C` | Oil temperature | A − 40 | °C | slow |
 
-Intervalos iniciais, a ajustar pela Fase 0: rápido 1 s, médio 5 s, lento 30 s.
+Starting intervals, to adjust after Phase 0: fast 1 s, medium 5 s, slow 30 s.
 
-DTCs: Mode `03` (armazenados), `07` (pendentes) e `0A` (permanentes), no início e no fim da sessão. Estado da luz de anomalia pelo PID `01`. Freeze frame pelo Mode `02`.
+Trouble codes: Modes `03` (stored), `07` (pending) and `0A` (permanent), at the start and end of a session. Malfunction light state from PID `01`. Freeze frame from Mode `02`.
 
-`ATRV` devolve a tensão medida pelo próprio adaptador na porta, útil quando o PID `42` não existe.
+`ATRV` returns the voltage measured by the adapter itself at the port, useful when PID `42` does not exist.
 
-## Comandos permitidos
+## Allowed commands
 
-O app trabalha com lista de permissão. Qualquer outro comando é recusado.
+The app works with an allow-list, implemented in `android/core` (`CommandAllowList`). Any other command is refused, and a test fails if this list and the code differ.
 
-- Adaptador: `ATZ`, `ATI`, `ATE0`, `ATL0`, `ATS0`, `ATH0`, `ATAT1`, `ATSP0`, `ATDPN`, `ATRV`.
-- Carro: modes `01`, `02`, `03`, `07` e `0A`.
+- Adapter: `ATZ`, `ATI`, `ATE0`, `ATL0`, `ATS0`, `ATH0`, `ATAT1`, `ATSP0`, `ATDPN`, `ATRV`.
+- Car: modes `01`, `02`, `03`, `07` and `0A`.
 
-O Mode `09` (que inclui o VIN) e o Mode `04` (limpa DTCs) ficam fora do MVP.
+Mode `09` (which includes the VIN) and Mode `04` (clears trouble codes) are outside the MVP.
 
-## Reconexão e falhas
+## Reconnection and failures
 
-- Queda de BLE: tentar de novo com intervalo crescente, mantendo a mesma sessão por alguns minutos.
-- `NO DATA` repetido em um PID: retirar do polling naquela sessão.
-- Sem resposta do carro (ignição desligada): encerrar a sessão.
-- Sem rede: manter no buffer e enviar depois.
+- BLE drop: retry with a growing interval, keeping the same session for a few minutes.
+- Repeated `NO DATA` for a PID: stop polling it in that session.
+- No answer from the car (ignition off): end the session.
+- No network: keep in the buffer and upload later.
 
-## PIDs do fabricante
+## Manufacturer PIDs
 
-Câmbio, temperaturas e contadores específicos da FCA/Stellantis usam requisições fora do padrão. Só entram com fonte confiável, somente leitura e validados no carro.
+Transmission data, temperatures and counters specific to FCA/Stellantis use non-standard requests. They only come in with a reliable source, read-only and validated on the car.

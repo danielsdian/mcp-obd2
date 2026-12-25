@@ -1,0 +1,5 @@
+# zizmor configuration (runs in the lint job of ci.yml).
+rules:
+  dependabot-cooldown:
+    config:
+      days: 3 # project policy; Dependabot security updates do not wait

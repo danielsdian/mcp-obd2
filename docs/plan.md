@@ -1,0 +1,33 @@
+# Plan
+
+## Phase 0: validate the hardware (no code)
+
+With an off-the-shelf app (Car Scanner) and the Vgate adapter:
+
+- [ ] Connect and record a short trip, with someone else driving or without touching the phone on the way.
+- [ ] Note the detected protocol.
+- [ ] Note the supported PIDs.
+- [ ] Measure the real read rate.
+- [ ] Read trouble codes (without clearing them).
+- [ ] Export the CSV and keep it **outside** the repository.
+
+Result: the list of PIDs and the rate that define the MVP polling.
+
+## MVP
+
+- [ ] App: BLE connection, reconnection, grouped polling and offline buffer.
+- [ ] App: batch upload with a per-device token.
+- [ ] Server: HTTP ingest, storage and Docker Compose.
+- [ ] Server: read-only MCP tools with authentication.
+- [ ] Trip summary and alerts (critical, attention, preventive).
+
+Already in place: [database schema](../server/db/schema.sql), upload validation, alert rules, command allow-list, decoding and tests.
+
+Done when a real trip shows up in the assistant without exporting any file by hand.
+
+## Later
+
+- Extended FCA/Stellantis PIDs (need a reliable source and validation on the car).
+- Live queries.
+- Comparison between trips and long-term trends.
+- [Commands back](architecture.md#commands-back-open), if approved.

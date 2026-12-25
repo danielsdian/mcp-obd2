@@ -1,0 +1,15 @@
+// markdownlint-cli2 configuration, also read by the VS Code extension.
+{
+  "config": {
+    "default": true,
+    // Long lines in tables, badges and links are intentional.
+    "MD013": false,
+    // Inline HTML is used for the banner.
+    "MD033": false,
+    // Agent files and templates do not always start with a title.
+    "MD041": false,
+    // The changelog repeats "Added" and "Fixed" in each version.
+    "MD024": { "siblings_only": true }
+  },
+  "ignores": ["**/node_modules/**", "server/dist/**", "server/coverage/**", "android/**/build/**", "LICENSES/**"]
+}
