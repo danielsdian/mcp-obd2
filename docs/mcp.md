@@ -1,51 +1,51 @@
-# Servidor MCP
+# MCP server
 
-Transporte: Streamable HTTP. Todas as tools são somente leitura, com respostas enxutas e paginadas.
+The server answers over stdio today. Streamable HTTP with authentication comes with the MVP. Everything is read-only, with short, paginated answers. The assistant replies in whatever language the user writes in.
 
-## Tools
+## Tools (planned)
 
-| Tool | O que devolve |
+| Tool | Returns |
 | :---- | :---- |
-| `status_coleta` | Último envio, última sessão e PIDs suportados |
-| `listar_viagens` | Viagens por período, com duração, máximas e contagem de DTCs |
-| `resumo_viagem` | Estatísticas e alertas de uma viagem |
-| `consultar_serie` | Série de um PID em uma viagem, reamostrada |
-| `listar_dtcs` | DTCs por período, com primeira e última ocorrência |
-| `consultar_tendencia` | Evolução de uma métrica entre viagens |
+| `collection_status` | Last upload, last session and supported PIDs |
+| `list_trips` | Trips in a period, with duration, maximums and trouble code count |
+| `trip_summary` | Statistics and alerts of one trip |
+| `get_series` | Series of one PID in a trip, resampled |
+| `list_dtcs` | Trouble codes in a period, with first and last occurrence |
+| `get_trend` | How a metric changes between trips |
 
-## Resources
+## Resources (implemented)
 
-| Resource | Conteúdo |
+| Resource | Content |
 | :---- | :---- |
-| `obd2://pids` | Catálogo de PIDs, unidades e grupos |
-| `obd2://limiares` | Limiares em uso nos alertas |
+| `obd2://pids` | PID catalog, units and groups |
+| `obd2://thresholds` | Thresholds used by the alerts |
 
-## Prompts
+## Prompts (planned)
 
-| Prompt | Uso |
+| Prompt | Use |
 | :---- | :---- |
-| `analisar_ultima_viagem` | Resumo em linguagem simples, por prioridade |
-| `preparar_oficina` | Dados medidos e DTCs para levar ao mecânico |
+| `analyze_last_trip` | Plain-language summary, by priority |
+| `prepare_for_mechanic` | Measured data and trouble codes to take to the shop |
 
-## Formato de um insight
+## Shape of an insight
 
-| Campo | Exemplo (fictício) |
+| Field | Example (fictitious) |
 | :---- | :---- |
-| Prioridade | atenção |
-| Medido | Fuel trim longo em +12% em marcha lenta, em 3 viagens |
-| Hipótese | Possível entrada de ar falsa; não confirmado |
-| Próximo passo | Pedir teste de vazamento na admissão |
+| `priority` | attention |
+| `measured` | Long term fuel trim beyond +10% for 180 s, peak 12.5% |
+| `hypothesis` | Possible lean mixture, such as an intake air leak; not confirmed |
+| `next_step` | Compare with other trips and ask for an intake leak test if it persists |
 
-## Limiares iniciais
+## Starting thresholds
 
-Ponto de partida genérico, **a calibrar** com dados do próprio carro. Não são especificação do fabricante.
+A generic starting point, **to calibrate** with data from the car itself. Not the manufacturer's specification. Implemented in `server/src/insights.ts`, one session at a time.
 
-| Sinal | Prioridade | Condição |
+| Signal | Priority | Condition |
 | :---- | :---- | :---- |
-| Arrefecimento | crítico | acima de 110 °C por mais de 30 s |
-| Arrefecimento | atenção | acima de 105 °C por mais de 2 min |
-| Fuel trim longo | atenção | fora de ±10% de forma persistente |
-| Tensão com motor ligado | atenção | abaixo de 13,0 V ou acima de 15,0 V por mais de 1 min |
-| DTC pendente novo | preventivo | qualquer código |
+| Coolant | critical | above 110 °C for more than 30 s |
+| Coolant | attention | above 105 °C for more than 2 min |
+| Long term fuel trim | attention | beyond ±10% for at least 2 min |
+| Voltage with the engine running | attention | below 13.0 V or above 15.0 V for more than 1 min |
+| New pending trouble code | preventive | any code |
 
-Alguns carros variam a tensão de carga de propósito, então esse limiar pode gerar falso positivo.
+A gap of more than 90 s between samples breaks a streak. Some cars vary the charging voltage on purpose, so that threshold can raise false positives.

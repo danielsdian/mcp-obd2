@@ -1,0 +1,54 @@
+# Contributing
+
+Thank you for your interest in **mcp-obd2**. Fixes, tests, documentation and results measured on real hardware are welcome.
+
+## Before you start
+
+- Read the [README](README.md) and the rules in [`AGENTS.md`](AGENTS.md). They apply to people and to AI assistants.
+- Large changes (a new tool, a new transport, anything that writes to the car) start with an issue, to agree on the approach first.
+- **Never** put real data in issues, tests or pull requests: no VIN, plate, location, trip CSV, token or domain. Use made-up values.
+- Everything in the repository is in English.
+
+## License of contributions
+
+The project is distributed under the [GNU AGPL-3.0](LICENSE), and the maintainer intends to be able to offer commercial licenses as well (dual licensing).
+
+- **External code contributions are not accepted for merge yet**, because they need a contributor license agreement (CLA) that does not exist. Issues are welcome.
+- **DCO sign-off:** every commit of a pull request from a fork needs `Signed-off-by: Your Name <email>` (`git commit -s`), declaring the [Developer Certificate of Origin](https://developercertificate.org/). CI checks it. The sign-off does not replace the CLA.
+<!-- REUSE-IgnoreStart -->
+- New source files start with the SPDX header (`SPDX-License-Identifier: AGPL-3.0-only`) and a copyright line.
+<!-- REUSE-IgnoreEnd -->
+
+## Development
+
+Requirements and setup: [Installation](docs/installation.md). What is tested and how: [Testing](docs/testing.md).
+
+```bash
+cd server && npm ci && npm run check
+cd ../android && gradle check
+```
+
+## Flow
+
+1. Fork and create a branch from `main`.
+2. Validate locally with the commands above.
+3. Update the documentation in the same pull request.
+4. Open the pull request to `main` with a [Conventional Commits](https://www.conventionalcommits.org) title and fill in the template.
+
+## Test policy
+
+- **Every new feature** comes with tests in the same pull request.
+- **Every bug fix** comes with a test that fails without the fix.
+- CI requires at least 90% of statements and 80% of branches covered in the server, and 90% of lines in `android/core`.
+
+## Dependencies
+
+Every new dependency needs a reason in the pull request and a license compatible with AGPL-3.0 and with dual licensing (MIT, Apache-2.0, BSD or ISC). Test-only tools that are never distributed may use other licenses, such as JUnit (EPL-2.0).
+
+## Bugs, ideas and security
+
+Use the issue templates. Security problems are never reported in public issues: follow [SECURITY.md](SECURITY.md).
+
+## Code of conduct
+
+Participation follows the [Code of Conduct](CODE_OF_CONDUCT.md).

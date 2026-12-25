@@ -1,0 +1,50 @@
+# Installation
+
+There is nothing to install on a phone or a car yet. This sets up the development environment.
+
+## Requirements
+
+| Tool | Version | For |
+| :---- | :---- | :---- |
+| Node.js | 22 or newer | `server/` |
+| JDK | 17 or newer | `android/` |
+| Gradle | 8.14 or newer | `android/` |
+| Docker | Optional | A throwaway PostgreSQL for the database tests |
+
+## Server
+
+```bash
+git clone https://github.com/danielsdian/mcp-obd2.git
+cd mcp-obd2/server
+npm ci
+npm run check
+```
+
+## Database tests
+
+They are skipped without `DATABASE_URL`. To run them against a throwaway PostgreSQL:
+
+```bash
+docker run --rm -d --name obd2-test -e POSTGRES_PASSWORD=test -p 127.0.0.1:55432:5432 postgres:18
+DATABASE_URL=postgres://postgres:test@127.0.0.1:55432/postgres npm test
+docker stop obd2-test
+```
+
+The tests create their own schema and drop it at the end.
+
+## Kotlin module
+
+```bash
+cd android
+gradle check
+```
+
+## Trying the MCP server
+
+```bash
+cd server
+npm run build
+npx @modelcontextprotocol/inspector node dist/index.js
+```
+
+It serves the two [resources](mcp.md#resources-implemented); there are no tools yet.

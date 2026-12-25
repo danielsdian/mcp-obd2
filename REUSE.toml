@@ -1,0 +1,33 @@
+version = 1
+SPDX-PackageName = "mcp-obd2"
+SPDX-PackageSupplier = "Daniel Sterzeck Dian"
+SPDX-PackageDownloadLocation = "https://github.com/danielsdian/mcp-obd2"
+
+# Source code (.ts, .mjs, .kt, .kts, .sql) carries an SPDX header in each file.
+# This block covers what has no header: documentation, configuration, lockfiles and images.
+
+[[annotations]]
+path = [
+  "**.md",
+  "**.yml",
+  "**.json",
+  "**.jsonc",
+  "**.toml",
+  "**.txt",
+  "**.properties",
+  "**.png",
+  "**.svg",
+  "**.gitignore",
+  "**.gitattributes",
+  "**.editorconfig",
+  "**.env.example",
+  "**/CLAUDE.md",
+  ".claude/**",
+  ".gemini/**",
+  ".github/**",
+  ".well-known/security.txt",
+  "LICENSE",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Daniel Sterzeck Dian"
+SPDX-License-Identifier = "AGPL-3.0-only"

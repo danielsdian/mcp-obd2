@@ -1,12 +1,26 @@
-# App coletor (Android)
+# Android collector
 
-Ainda sem código. O projeto Kotlin entra aqui depois da [Fase 0](../docs/plano.md).
+The Android app does not exist yet; it comes after [Phase 0](../docs/plan.md). What is here is `core/`, a pure Kotlin module with the logic that needs no phone:
 
-Escopo do MVP:
+| File | Does |
+| :---- | :---- |
+| `CommandAllowList` | Refuses anything outside the [allowed commands](../docs/obd2.md#allowed-commands) |
+| `PidDecoder` | Turns Mode 01 response bytes into values |
+| `DtcDecoder` | Turns Mode 03, 07 and 0A responses into trouble codes |
 
-- conectar ao adaptador por BLE e reconectar sozinho;
-- polling por grupos, só com os [comandos permitidos](../docs/obd2.md#comandos-permitidos);
-- buffer offline e [envio em lote](../docs/dados.md);
-- serviço em primeiro plano, sem exigir interação ao dirigir.
+```bash
+gradle check   # tests, coverage minimum and code style
+```
 
-Detalhes em [Arquitetura](../docs/arquitetura.md#componentes-no-android).
+Needs JDK 17+ and Gradle 8.14+. The Android SDK is not required for `core`.
+
+Not handled yet: multi-frame responses, and anything that has to be measured on the real adapter.
+
+## MVP scope for the app
+
+- connect to the adapter over BLE and reconnect on its own;
+- grouped polling, only with allowed commands;
+- offline buffer and [batch upload](../docs/data-format.md);
+- foreground service, with no interaction while driving.
+
+Details in [Architecture](../docs/architecture.md#android-components).

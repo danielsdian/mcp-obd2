@@ -1,0 +1,33 @@
+# Testing
+
+| Suite | Where | Covers |
+| :---- | :---- | :---- |
+| Alert rules | `server/test/insights.test.ts` | Each threshold, gaps in the data, ordering |
+| Upload contract | `server/test/ingest.test.ts` | The documented example, rejected fields, limits |
+| Property tests | `server/test/properties.test.ts` | Random input with fast-check |
+| MCP contract | `server/test/server.test.ts` | Instructions, resources, no tools |
+| PID catalog | `server/test/catalog.test.ts` | Catalog, `docs/obd2.md` and test vectors agree |
+| Repository rules | `server/test/repository.test.ts` | SPDX headers, no secrets or VIN, pinned Actions, links |
+| DCO script | `server/test/dco.test.ts` | Which sign-offs are accepted |
+| Database | `server/test/db/schema.test.ts` | The schema on a real PostgreSQL |
+| Allow-list and decoding | `android/core/src/test/` | Refused commands, shared vectors, documented list |
+
+[`testdata/pid-vectors.tsv`](../testdata/pid-vectors.tsv) is read by both the Kotlin and the TypeScript tests. All values are made up: **nothing has been validated on a car or an adapter yet**.
+
+## CI jobs
+
+| Job | Does |
+| :---- | :---- |
+| `server (22, 24, 26)` | Types, tests and build on each Node.js version |
+| `coverage` | Server coverage minimums and `docs/INTERFACES.md` up to date |
+| `database` | Schema tests on PostgreSQL 18 |
+| `android core` | Kotlin tests, coverage minimum and ktlint |
+| `lint` | Biome and zizmor |
+| `markdown` | markdownlint |
+| `reuse` | SPDX/REUSE compliance |
+| `DCO` | Sign-off on pull requests from forks |
+| `dependency review` | New vulnerable dependencies |
+
+Scorecard runs after merge and weekly. CodeQL is left to GitHub's default setup, still to be verified on this code.
+
+Not set up, because each needs an account, a token or a repository setting: SonarQube Cloud, OpenSSF Best Practices, releases and container publishing.
