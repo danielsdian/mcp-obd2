@@ -28,6 +28,6 @@
 | `DCO` | Sign-off on pull requests from forks |
 | `dependency review` | New vulnerable dependencies |
 
-Scorecard runs after merge and weekly. CodeQL runs through GitHub's default setup.
+Scorecard runs after merge and weekly. CodeQL is left to GitHub's default setup, still to be verified on this code.
 
 Not set up, because each needs an account, a token or a repository setting: SonarQube Cloud, OpenSSF Best Practices, releases and container publishing.

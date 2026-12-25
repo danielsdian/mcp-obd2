@@ -30,7 +30,7 @@ The threat model is in the [assurance case](ASSURANCE_CASE.md).
 | :---- | :---- | :---- |
 | Dependabot (npm, Gradle, Actions) | Weekly and on alerts | Updates follow the deadlines above |
 | `dependency-review.yml` | Every pull request | Fails on a new dependency with a moderate or higher vulnerability |
-| CodeQL (GitHub default setup) | On the default branch and pull requests | Alerts in the Security tab |
+| CodeQL (GitHub default setup) | Switched on in the repository settings | Alerts in the Security tab; no run on this code yet (to verify after merge) |
 | Secret scanning with push protection | Every push | Blocks known secret formats |
 | OpenSSF Scorecard | Push to `main` and weekly | Results in the Security tab |
 | zizmor (lint job) | Every pull request and push | Fails on workflow weaknesses |
