@@ -33,3 +33,21 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+
+# Dados do veículo (nunca no repositório)
+# /data/ é ancorado para não ignorar o pacote Kotlin "data"
+/data/
+/server/data/
+*.csv
+*.db
+*.sqlite
+*.dump
+
+# Servidor (Node.js)
+node_modules/
+/server/dist/
