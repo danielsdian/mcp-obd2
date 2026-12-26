@@ -30,4 +30,6 @@
 
 Scorecard runs after merge and weekly, and publishes its score. CodeQL is left to GitHub's default setup, still to be verified on this code.
 
-Not set up, because each needs an account, a token or a repository setting: SonarQube Cloud, OpenSSF Best Practices, releases and container publishing.
+The [OpenSSF Best Practices entry](https://www.bestpractices.dev/projects/18806) is a self-assessment, updated by hand when an answer changes.
+
+Not set up, because each needs an account, a token or a repository setting: SonarQube Cloud, releases and container publishing.
