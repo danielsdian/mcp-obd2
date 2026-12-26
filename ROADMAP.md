@@ -1,8 +1,6 @@
 # Roadmap
 
-Intentions, not promises.
-
-> **Proposal for the maintainer to review.** Items marked *(proposal)* only count once confirmed.
+Intentions, not promises. This covers the next 12 months, through December 2027. Items marked *(proposal)* only count once confirmed.
 
 ## Now
 
@@ -20,6 +18,8 @@ Intentions, not promises.
 - Extended FCA/Stellantis PIDs, live queries and trends across trips.
 
 ## Out of scope
+
+The project does not intend to do these:
 
 - UDS, ECU writes or remote control of the car.
 - Raw commands from the model or the server to the car.

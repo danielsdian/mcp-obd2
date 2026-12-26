@@ -22,6 +22,7 @@
 | `coverage` | Server coverage minimums and `docs/INTERFACES.md` up to date |
 | `database` | Schema tests on PostgreSQL 18 |
 | `android core` | Kotlin tests, coverage minimum and ktlint |
+| `repeatable build` | Server and Kotlin module built twice give identical files (`scripts/check-repeatable-build.sh`) |
 | `lint` | Biome and zizmor |
 | `markdown` | markdownlint |
 | `reuse` | SPDX/REUSE compliance |

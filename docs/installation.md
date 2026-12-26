@@ -20,6 +20,19 @@ npm ci
 npm run check
 ```
 
+## Install and uninstall the server
+
+The package is not published to a registry yet, so pack it from the clone. It then installs like any npm package, and `--prefix` chooses another location.
+
+```bash
+cd mcp-obd2/server
+npm ci
+npm pack
+npm install -g ./mcp-obd2-server-0.1.0.tgz
+mcp-obd2 # MCP server over stdio; Ctrl+C to stop
+npm uninstall -g mcp-obd2-server
+```
+
 ## Database tests
 
 They are skipped without `DATABASE_URL`. To run them against a throwaway PostgreSQL:
