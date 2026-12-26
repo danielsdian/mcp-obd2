@@ -31,7 +31,7 @@ The threat model is in the [assurance case](ASSURANCE_CASE.md).
 | :---- | :---- | :---- |
 | Dependabot (npm, Gradle, Actions) | Weekly and on alerts | Updates follow the deadlines above |
 | `dependency-review.yml` | Every pull request | Fails on a new dependency with a moderate or higher vulnerability |
-| CodeQL (GitHub default setup) | Switched on in the repository settings | Alerts in the Security tab; no run on this code yet (to verify after merge) |
+| CodeQL (`codeql.yml`: Actions, TypeScript, Kotlin) | Every pull request, push to `main` and weekly | Alerts in the Security tab |
 | Secret scanning with push protection | Every push | Blocks known secret formats |
 | OpenSSF Scorecard | Push to `main` and weekly | Results in the Security tab and in the [public report](https://scorecard.dev/viewer/?uri=github.com/danielsdian/mcp-obd2) |
 | zizmor (lint job) | Every pull request and push | Fails on workflow weaknesses |

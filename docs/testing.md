@@ -28,7 +28,7 @@
 | `DCO` | Sign-off on pull requests from forks |
 | `dependency review` | New vulnerable dependencies |
 
-Scorecard runs after merge and weekly, and publishes its score. CodeQL is left to GitHub's default setup, still to be verified on this code.
+Scorecard runs after merge and weekly, and publishes its score. CodeQL runs from `codeql.yml` on pull requests, pushes to `main` and weekly, with a manual Gradle build for Kotlin. Kotlin stays at 2.4.x until CodeQL supports a newer version.
 
 The [OpenSSF Best Practices entry](https://www.bestpractices.dev/projects/18806) is a self-assessment, updated by hand when an answer changes.
 
