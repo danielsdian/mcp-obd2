@@ -73,6 +73,26 @@ describe("supply chain", () => {
   });
 });
 
+describe("auto-merge", () => {
+  const maintainer = read(".github/workflows/auto-merge.yml");
+  const dependabot = read(".github/workflows/dependabot-auto-merge.yml");
+
+  it("acts only on the maintainer's non-draft pull requests from this repository", () => {
+    expect(maintainer).toContain("!github.event.pull_request.draft &&");
+    expect(maintainer).toContain("github.event.pull_request.user.login == 'danielsdian' &&");
+    expect(maintainer).toContain("github.event.pull_request.head.repo.full_name == github.repository");
+    expect(maintainer).not.toContain("dependabot[bot]");
+  });
+
+  it("leaves major Dependabot updates for review", () => {
+    expect(dependabot).toContain("github.event.pull_request.user.login == 'dependabot[bot]'");
+    expect(dependabot.match(/version-update:semver-\w+/g)).toEqual([
+      "version-update:semver-minor",
+      "version-update:semver-patch",
+    ]);
+  });
+});
+
 describe("documentation", () => {
   it("has no broken relative link", () => {
     const broken = files

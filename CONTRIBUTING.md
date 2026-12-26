@@ -35,6 +35,14 @@ cd ../android && gradle check
 3. Update the documentation in the same pull request.
 4. Open the pull request to `main` with a [Conventional Commits](https://www.conventionalcommits.org) title and fill in the template.
 
+## Review and merge
+
+`main` requires a pull request and the CI checks. How it gets merged depends on the author:
+
+- **External contributors:** the maintainer reviews and merges, keeping the `Signed-off-by` lines in the squash message.
+- **Maintainer's account, agents included:** [`auto-merge.yml`](.github/workflows/auto-merge.yml) merges (squash) once the required checks pass. Drafts are left alone until marked as ready.
+- **Dependabot:** minor and patch updates are merged the same way; major updates wait for the maintainer.
+
 ## Test policy
 
 - **Every new feature** comes with tests in the same pull request.

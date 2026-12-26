@@ -1,0 +1,36 @@
+name: Auto-merge
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+
+# Read-only by default; the job below gets only what it needs.
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-merge:
+    name: Enable auto-merge (squash)
+    runs-on: ubuntu-latest
+    # Only the maintainer's own non-draft pull requests. GitHub merges once the checks required by
+    # the main ruleset pass. Dependabot has its own workflow, which leaves major updates for review.
+    if: >-
+      !github.event.pull_request.draft &&
+      github.event.pull_request.user.login == 'danielsdian' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write # merge
+      pull-requests: write # enable auto-merge
+    steps:
+      # No third-party actions: only the gh CLI of the runner.
+      # A merge made with GITHUB_TOKEN does not trigger the workflows of the push to main (CI,
+      # Scorecard). The optional AUTO_MERGE_TOKEN secret avoids that.
+      - name: Enable auto-merge
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}

@@ -11,7 +11,7 @@ mcp-obd2 is a small project with a single maintainer.
 ## Decisions
 
 - The maintainer has the final say, after discussion in the issue or pull request.
-- Changes reach `main` only through pull requests.
+- Changes reach `main` only through pull requests that pass the required checks. The maintainer's own and Dependabot's minor and patch updates are [merged automatically](CONTRIBUTING.md#review-and-merge).
 - Anything that writes to the car starts with an issue and a written decision record.
 
 ## Sensitive access

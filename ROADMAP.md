@@ -13,7 +13,6 @@ Intentions, not promises.
 
 - MVP: Android app, HTTP ingest, storage, read-only MCP tools and Docker Compose.
 - Releases with a generated changelog, container images and provenance *(proposal)*.
-- Branch ruleset requiring the CI checks *(proposal)*.
 - OpenSSF Best Practices badge and SonarQube Cloud analysis *(proposal)*.
 
 ## Later
