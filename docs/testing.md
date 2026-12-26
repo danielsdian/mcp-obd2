@@ -30,4 +30,6 @@
 
 Scorecard runs after merge and weekly, and publishes its score. CodeQL runs from `codeql.yml` on pull requests, pushes to `main` and weekly, with a manual Gradle build for Kotlin. Kotlin stays at 2.4.x until CodeQL supports a newer version.
 
-Not set up, because each needs an account, a token or a repository setting: SonarQube Cloud, OpenSSF Best Practices, releases and container publishing.
+The [OpenSSF Best Practices entry](https://www.bestpractices.dev/projects/18806) is a self-assessment, updated by hand when an answer changes.
+
+Not set up, because each needs an account, a token or a repository setting: SonarQube Cloud, releases and container publishing.

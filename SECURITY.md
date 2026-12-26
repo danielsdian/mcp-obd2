@@ -14,6 +14,7 @@ Include the commit, what is affected, steps to reproduce and the impact. Never s
 
 - Acknowledgement within **72 hours**.
 - Fix or documented assessment within **14 days** for high and critical (CVSS 7.0 or higher), **60 days** for medium (4.0 to 6.9).
+- Fixed vulnerabilities are published as [GitHub Security Advisories](https://github.com/danielsdian/mcp-obd2/security/advisories).
 
 ## What counts as a vulnerability
 
