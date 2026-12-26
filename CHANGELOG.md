@@ -12,4 +12,5 @@ Format based on [Keep a Changelog](https://keepachangelog.com). No release yet.
 - Database schema, tests, CI and project documentation.
 - Icon, banner and social preview.
 - CodeQL advanced setup, including Kotlin (Kotlin held at 2.4.x until CodeQL supports 2.5).
+- Public OpenSSF Scorecard report and badge.
 - Auto-merge for the maintainer's pull requests and for minor and patch Dependabot updates.
