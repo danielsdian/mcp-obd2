@@ -11,3 +11,4 @@ Format based on [Keep a Changelog](https://keepachangelog.com). No release yet.
 - Android: command allow-list, PID and trouble code decoders.
 - Database schema, tests, CI and project documentation.
 - Icon, banner and social preview.
+- Public OpenSSF Scorecard report and badge.
