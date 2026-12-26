@@ -19,6 +19,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com). No release yet.
 
 ### Changed
 
+- Releases are built and attested by a reusable workflow (SLSA Build Level 3), and the image build sets up QEMU for arm64.
 - Every commit needs a DCO sign-off, not only commits from forks.
 - Coding style, secure design argument, continuity arrangement and a 12-month roadmap are documented.
 - The build is checked to be repeatable, and the server can be packed and installed with npm.

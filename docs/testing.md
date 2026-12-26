@@ -34,6 +34,6 @@ Scorecard runs after merge and weekly, and publishes its score. CodeQL runs from
 
 The [OpenSSF Best Practices entry](https://www.bestpractices.dev/projects/18806) is a self-assessment, updated by hand when an answer changes.
 
-`release.yml` runs only on version tags (see [installation](installation.md#releases)); the `lint` job builds its container image on every change.
+`release.yml` runs only on version tags (see [installation](installation.md#releases)) and builds through the reusable `release-build.yml`; the `lint` job builds the container image on every change.
 
 Not set up, because it needs an account and a token: SonarQube Cloud.

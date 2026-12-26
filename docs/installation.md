@@ -35,11 +35,13 @@ npm uninstall -g mcp-obd2-server
 
 ## Releases
 
-Pushing a tag `vX.Y.Z` that matches the version in `server/package.json` and `server/src/version.ts` runs [`release.yml`](../.github/workflows/release.yml). It publishes a container image on GitHub Container Registry and a GitHub release with the npm package, both with build provenance. No release exists yet.
+Pushing a tag `vX.Y.Z` that matches the version in `server/package.json` and `server/src/version.ts` runs [`release.yml`](../.github/workflows/release.yml). It publishes a container image on GitHub Container Registry and a GitHub release with the npm package. Both are built and attested by the reusable workflow [`release-build.yml`](../.github/workflows/release-build.yml), with [SLSA](https://slsa.dev) Build Level 3 provenance. No release exists yet.
 
 ```bash
-gh attestation verify oci://ghcr.io/danielsdian/mcp-obd2:vX.Y.Z --repo danielsdian/mcp-obd2
-gh attestation verify mcp-obd2-server-X.Y.Z.tgz --repo danielsdian/mcp-obd2
+gh attestation verify oci://ghcr.io/danielsdian/mcp-obd2:vX.Y.Z --repo danielsdian/mcp-obd2 \
+  --signer-workflow danielsdian/mcp-obd2/.github/workflows/release-build.yml
+gh attestation verify mcp-obd2-server-X.Y.Z.tgz --repo danielsdian/mcp-obd2 \
+  --signer-workflow danielsdian/mcp-obd2/.github/workflows/release-build.yml
 docker run -i --rm ghcr.io/danielsdian/mcp-obd2:vX.Y.Z   # MCP over stdio
 ```
 
