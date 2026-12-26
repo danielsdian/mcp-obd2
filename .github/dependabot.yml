@@ -23,6 +23,14 @@ updates:
     commit-message:
       prefix: "deps"
       prefix-development: "deps-dev"
+  - package-ecosystem: "docker"
+    directory: "/server"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: "deps"
   - package-ecosystem: "gradle"
     directory: "/android"
     schedule:

@@ -189,6 +189,9 @@ jobs:
       - name: TypeScript and JavaScript (Biome)
         run: npm run lint
         working-directory: server
+      # Keeps the release image buildable; nothing is pushed.
+      - name: Container image
+        run: docker build -f server/Dockerfile .
 
   markdown:
     name: markdown

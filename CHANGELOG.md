@@ -15,6 +15,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com). No release yet.
 - Public OpenSSF Scorecard report and badge.
 - OpenSSF Best Practices (passing) and Baseline (level 1) badges.
 - Auto-merge for the maintainer's pull requests and for minor and patch Dependabot updates.
+- Release workflow for version tags: container image and npm package with build provenance.
 
 ### Changed
 
