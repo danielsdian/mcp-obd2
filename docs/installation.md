@@ -33,6 +33,16 @@ mcp-obd2 # MCP server over stdio; Ctrl+C to stop
 npm uninstall -g mcp-obd2-server
 ```
 
+## Releases
+
+Pushing a tag `vX.Y.Z` that matches the version in `server/package.json` and `server/src/version.ts` runs [`release.yml`](../.github/workflows/release.yml). It publishes a container image on GitHub Container Registry and a GitHub release with the npm package, both with build provenance. No release exists yet.
+
+```bash
+gh attestation verify oci://ghcr.io/danielsdian/mcp-obd2:vX.Y.Z --repo danielsdian/mcp-obd2
+gh attestation verify mcp-obd2-server-X.Y.Z.tgz --repo danielsdian/mcp-obd2
+docker run -i --rm ghcr.io/danielsdian/mcp-obd2:vX.Y.Z   # MCP over stdio
+```
+
 ## Database tests
 
 They are skipped without `DATABASE_URL`. To run them against a throwaway PostgreSQL:
