@@ -28,6 +28,6 @@
 | `DCO` | Sign-off on pull requests from forks |
 | `dependency review` | New vulnerable dependencies |
 
-Scorecard runs after merge and weekly. CodeQL is left to GitHub's default setup, still to be verified on this code.
+Scorecard runs after merge and weekly. CodeQL runs from `codeql.yml` on pull requests, pushes to `main` and weekly, with a manual Gradle build for Kotlin. Kotlin stays at 2.4.x until CodeQL supports a newer version.
 
 Not set up, because each needs an account, a token or a repository setting: SonarQube Cloud, OpenSSF Best Practices, releases and container publishing.
