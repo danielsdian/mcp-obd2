@@ -19,3 +19,5 @@ Format based on [Keep a Changelog](https://keepachangelog.com). No release yet.
 ### Changed
 
 - Every commit needs a DCO sign-off, not only commits from forks.
+- Coding style, secure design argument, continuity arrangement and a 12-month roadmap are documented.
+- The build is checked to be repeatable, and the server can be packed and installed with npm.

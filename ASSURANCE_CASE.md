@@ -35,6 +35,29 @@ flowchart LR
 | No secrets or vehicle data in the repository | `.gitignore`, repository rules, push protection | `repository.test.ts` |
 | Dependencies and Actions are controlled | Lockfile, pinned Actions, dependency review | `repository.test.ts`, `dependency-review.yml` |
 
+## Secure design principles
+
+| Principle | How it applies today |
+| :---- | :---- |
+| Fail-safe defaults | The allow-list refuses every command it does not name; the upload schema rejects unknown fields |
+| Economy of mechanism | A small allow-list, no MCP tools and two static resources; the server only speaks stdio |
+| Least privilege | Workflows declare read-only tokens and each job adds only what it needs |
+| Open design | All code is public under the AGPL-3.0; nothing relies on secrecy of the design |
+| Least astonishment | Measured data and hypotheses are separate fields, and the server instructions state the limits of OBD-II |
+
+Complete mediation is **planned**: there is no app yet to route every command through the allow-list.
+
+## Common weaknesses
+
+| Weakness | Countered by |
+| :---- | :---- |
+| Improper input validation (CWE-20) | Strict schema with types, formats and size limits; decoders return nothing for unexpected bytes |
+| Uncontrolled resource consumption (CWE-400) | Limits on samples and trouble codes per batch; at most 20 errors returned |
+| Sensitive data in error messages (CWE-209) | Errors carry only paths and codes, never received values |
+| Hard-coded credentials (CWE-798) | Secret scanning with push protection and a repository test |
+| Vulnerable or unwanted dependencies (CWE-1395) | Lockfile, Actions pinned by commit, dependency review and Dependabot |
+| SQL and command injection (CWE-89, CWE-78) | No code builds a query or runs a shell from input today; parameterized queries are **planned** with the storage layer |
+
 ## Planned, not yet enforced
 
 - The app routes every command through the allow-list (there is no app yet).

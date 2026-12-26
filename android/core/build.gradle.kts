@@ -23,6 +23,12 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
+// Same sources, same bytes (scripts/check-repeatable-build.sh).
+tasks.withType<AbstractArchiveTask>().configureEach {
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
+}
+
 tasks.test {
     useJUnitPlatform()
     // Shared with the TypeScript tests and the docs.

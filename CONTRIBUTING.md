@@ -43,6 +43,15 @@ cd ../android && gradle check
 - **Maintainer's account, agents included:** [`auto-merge.yml`](.github/workflows/auto-merge.yml) merges (squash) once the required checks pass. Drafts are left alone until marked as ready.
 - **Dependabot:** minor and patch updates are merged the same way; major updates wait for the maintainer.
 
+## Coding style
+
+| Language | Style | Enforced by |
+| :---- | :---- | :---- |
+| TypeScript and JavaScript | [Biome](https://biomejs.dev) recommended rules and formatter ([`server/biome.json`](server/biome.json)), TypeScript `strict` | The `lint` and `server` jobs in CI |
+| Kotlin | [ktlint](https://pinterest.github.io/ktlint/) default style (`ktlint_official`), based on the [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html) | `gradle check` |
+
+Contributions follow these styles; CI fails otherwise. An exception is rare and explained in a comment where it happens. `npm run format` in `server/` and `gradle ktlintFormat` in `android/` fix most findings.
+
 ## Test policy
 
 - **Every new feature** comes with tests in the same pull request.
