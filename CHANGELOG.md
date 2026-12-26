@@ -15,3 +15,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com). No release yet.
 - Public OpenSSF Scorecard report and badge.
 - OpenSSF Best Practices (passing) and Baseline (level 1) badges.
 - Auto-merge for the maintainer's pull requests and for minor and patch Dependabot updates.
+
+### Changed
+
+- Every commit needs a DCO sign-off, not only commits from forks.

@@ -33,7 +33,7 @@ cd android && gradle check
 - Conventional Commits in the pull request title (`feat:`, `fix:`, `docs:`, `ci:`, `deps:`). Squash merge.
 - One subject per pull request, using the template. Agents never merge.
 - **Agents always open pull requests as drafts.** A non-draft pull request from the maintainer's account is merged automatically once the required checks pass ([`auto-merge.yml`](.github/workflows/auto-merge.yml)), so only the maintainer marks one as ready.
-- Agents do not add `Signed-off-by` in the maintainer's name: that signature is theirs.
+- Agents do not add `Signed-off-by` in the maintainer's name: that signature is theirs. Their pull requests stay in draft until the maintainer signs off the commits.
 - `package-lock.json` and `docs/INTERFACES.md` are generated: do not edit by hand.
 
 ## License

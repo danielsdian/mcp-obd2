@@ -25,7 +25,8 @@
 | `lint` | Biome and zizmor |
 | `markdown` | markdownlint |
 | `reuse` | SPDX/REUSE compliance |
-| `DCO` | Sign-off on pull requests from forks |
+| `DCO` | Sign-off on every commit of a pull request (Dependabot exempt) |
+| `DCO (commit on main)` | The squash commit kept a person's sign-off |
 | `dependency review` | New vulnerable dependencies |
 
 Scorecard runs after merge and weekly, and publishes its score. CodeQL runs from `codeql.yml` on pull requests, pushes to `main` and weekly, with a manual Gradle build for Kotlin. Kotlin stays at 2.4.x until CodeQL supports a newer version.

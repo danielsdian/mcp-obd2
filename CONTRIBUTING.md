@@ -14,7 +14,7 @@ Thank you for your interest in **mcp-obd2**. Fixes, tests, documentation and res
 The project is distributed under the [GNU AGPL-3.0](LICENSE), and the maintainer intends to be able to offer commercial licenses as well (dual licensing).
 
 - **External code contributions are not accepted for merge yet**, because they need a contributor license agreement (CLA) that does not exist. Issues are welcome.
-- **DCO sign-off:** every commit of a pull request from a fork needs `Signed-off-by: Your Name <email>` (`git commit -s`), declaring the [Developer Certificate of Origin](https://developercertificate.org/). CI checks it. The sign-off does not replace the CLA.
+- **DCO sign-off:** every commit needs `Signed-off-by: Your Name <email>` (`git commit -s`) with the author's or committer's e-mail, declaring the [Developer Certificate of Origin](https://developercertificate.org/). CI checks it on every pull request and again on `main` after the merge. Pull requests opened by Dependabot are exempt. A sign-off in the name of an AI assistant is not accepted: commits made by assistants are signed off by the person who submits them, before the pull request is marked ready for review. The sign-off does not replace the CLA.
 <!-- REUSE-IgnoreStart -->
 - New source files start with the SPDX header (`SPDX-License-Identifier: AGPL-3.0-only`) and a copyright line.
 <!-- REUSE-IgnoreEnd -->
