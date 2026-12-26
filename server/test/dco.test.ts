@@ -23,8 +23,8 @@ const commit = (message: string) => {
   git("commit", "--allow-empty", "-q", "-m", message);
   return git("rev-parse", "HEAD");
 };
-const check = (head: string, base: string) =>
-  spawnSync("bash", [join(ROOT, "scripts/check-dco.sh"), base, head], { cwd: repo, env }).status;
+const check = (head: string, base: string, extra: Record<string, string> = {}) =>
+  spawnSync("bash", [join(ROOT, "scripts/check-dco.sh"), base, head], { cwd: repo, env: { ...env, ...extra } }).status;
 
 describe("check-dco.sh", () => {
   let base: string;
@@ -44,6 +44,20 @@ describe("check-dco.sh", () => {
   ])("answers %s", (_name, message, status) => {
     git("checkout", "-q", "-B", "topic", base);
     expect(check(commit(message), base)).toBe(status);
+  });
+
+  it("skips a pull request opened by Dependabot", () => {
+    git("checkout", "-q", "-B", "topic", base);
+    expect(check(commit("x"), base, { DCO_BOT_PR: "1" })).toBe(0);
+  });
+
+  it.each([
+    ["a person's sign-off above the co-author", "x\n\nSigned-off-by: Bia <bia@example.com>\n\nCo-authored-by: C", 0],
+    ["no sign-off", "x", 1],
+    ["only a sign-off by an AI", "x\n\nSigned-off-by: Claude <noreply@anthropic.com>", 1],
+  ])("on main answers %s", (_name, message, status) => {
+    git("checkout", "-q", "-B", "topic", base);
+    expect(check(commit(message), base, { DCO_MODE: "presence" })).toBe(status);
   });
 
   it("fails when the range does not exist", () => {
