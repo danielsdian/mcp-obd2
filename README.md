@@ -3,6 +3,7 @@
 # mcp-obd2
 
 [![CI](https://github.com/danielsdian/mcp-obd2/actions/workflows/ci.yml/badge.svg)](https://github.com/danielsdian/mcp-obd2/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/danielsdian/mcp-obd2/actions/workflows/codeql.yml/badge.svg)](https://github.com/danielsdian/mcp-obd2/actions/workflows/codeql.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/danielsdian/mcp-obd2/badge)](https://scorecard.dev/viewer/?uri=github.com/danielsdian/mcp-obd2)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18806/badge)](https://www.bestpractices.dev/projects/18806)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18806/baseline)](https://www.bestpractices.dev/projects/18806/baseline-1)
