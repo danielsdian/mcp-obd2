@@ -149,7 +149,9 @@ function voltage(samples: readonly Sample[]): Insight[] {
 }
 
 function pendingDtcs(dtcs: readonly Dtc[]): Insight[] {
-  const codes = [...new Set(dtcs.filter((d) => d.kind === "pending").map((d) => d.code))].sort();
+  const codes = [...new Set(dtcs.filter((d) => d.kind === "pending").map((d) => d.code))].sort((a, b) =>
+    a.localeCompare(b),
+  );
   return codes.map((code) => ({
     rule: "pending_dtc",
     priority: "preventive",
