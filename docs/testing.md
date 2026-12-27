@@ -39,6 +39,6 @@ The [OpenSSF Best Practices entry](https://www.bestpractices.dev/projects/18806)
 
 `trivy.yml` scans the container image built from `main` weekly and when the Dockerfile, the server lockfile or the workflow changes; findings go to the Security tab.
 
-`release.yml` runs only on version tags (see [installation](installation.md#releases)) and builds through the reusable `release-build.yml`; the `lint` job builds the container image on every change.
+`release.yml` publishes only when a release pull request is merged (see [installation](installation.md#releases)) and builds through the reusable `release-build.yml`; the `lint` job builds the container image on every change.
 
 SonarQube Cloud analyzes every pull request and push to `main` with the coverage of both modules (`sonarcloud.yml`, signed in by OIDC, no stored token) and applies its quality gate.
