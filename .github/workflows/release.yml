@@ -22,6 +22,7 @@ jobs:
       packages: write # push to ghcr.io
       id-token: write # sign the provenance
       attestations: write # store the provenance
+      security-events: write # upload the Trivy findings
     uses: ./.github/workflows/release-build.yml # zizmor: ignore[self-repository] ($/ syntax is not known to actionlint yet)
 
   # Builds nothing: publishes exactly what was attested.
@@ -37,13 +38,18 @@ jobs:
           pattern: release-*
           path: release
           merge-multiple: true
-      - name: Verify the provenance
+      - name: Verify the checksums and the provenance
+        working-directory: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh attestation verify release/*.tgz --repo "$GITHUB_REPOSITORY" \
-            --bundle release/*.intoto.jsonl \
-            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release-build.yml"
+          set -euo pipefail
+          sha256sum -c --strict SHA256SUMS
+          for file in *.tgz *.cdx.json SHA256SUMS; do
+            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" \
+              --bundle ./*.intoto.jsonl --source-digest "$GITHUB_SHA" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release-build.yml"
+          done
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}

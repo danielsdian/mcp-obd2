@@ -16,6 +16,26 @@ Include the commit, what is affected, steps to reproduce and the impact. Never s
 - Fix or documented assessment within **14 days** for high and critical (CVSS 7.0 or higher), **60 days** for medium (4.0 to 6.9).
 - Fixed vulnerabilities are published as [GitHub Security Advisories](https://github.com/danielsdian/mcp-obd2/security/advisories).
 
+## Secrets and credentials
+
+| Secret | Used for | Stored in |
+| :---- | :---- | :---- |
+| `GITHUB_TOKEN` | Workflows; issued by GitHub for each job and expires with it | Not stored |
+| `AUTO_MERGE_TOKEN` | Enabling auto-merge so that CI also runs on `main` | GitHub Actions and Dependabot encrypted secrets |
+
+The server and the app have no credentials yet. Per-device upload tokens are planned, and the server will store only their hashes.
+
+- **Storing:** only in GitHub encrypted secrets or in a local `.env` that is never committed. Never in code, issues, pull requests or logs; push protection and a repository test guard against it.
+- **Access:** only the maintainer (see [sensitive access](GOVERNANCE.md#sensitive-access)). Workflows are read-only by default and each job adds only what it needs. Pull requests from forks get no secrets.
+- **Rotation:** a token created by the maintainer is limited to the repositories and permissions it needs, and is replaced at least every 12 months.
+- **Exposure:** revoke the secret first, then create a new one, remove it from where it leaked and check what it could have reached.
+
+## Dependency and code findings
+
+**Dependencies.** Vulnerabilities follow the deadlines above, and licenses follow the [dependency rules](CONTRIBUTING.md#dependencies). No release is published with an open dependency vulnerability of moderate severity or higher, a dependency flagged as malware or one with a license that is not allowed. The only exception is a finding that does not affect this project, with the reason written when the alert is dismissed and in the release notes.
+
+**Static analysis** (CodeQL, zizmor, Biome, ktlint) runs on every pull request. A change must not be merged with a failing zizmor, Biome or ktlint check, a CodeQL error, or a CodeQL security alert rated high or critical. Medium security alerts are fixed or assessed within 60 days, lower ones when that code is next changed. A false positive or a finding that cannot be exploited is dismissed, or suppressed in the code, with a written reason.
+
 ## What counts as a vulnerability
 
 - Any way to make the app send a command outside the [allow-list](docs/obd2.md#allowed-commands).

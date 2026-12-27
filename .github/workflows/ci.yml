@@ -88,7 +88,7 @@ jobs:
           cache: npm
           cache-dependency-path: server/package-lock.json
       - run: npm ci --ignore-scripts
-      - run: npx vitest run test/db
+      - run: npm test -- test/db
         env:
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/postgres
           REQUIRE_DB: "1"
