@@ -30,7 +30,7 @@ The package is not published to a registry. Download it from the [latest release
 cd mcp-obd2/server
 npm ci
 npm pack
-npm install -g ./mcp-obd2-server-0.1.0.tgz
+npm install -g ./mcp-obd2-server-0.1.1.tgz
 mcp-obd2 # MCP server over stdio; Ctrl+C to stop
 npm uninstall -g mcp-obd2-server
 ```
@@ -48,14 +48,14 @@ The image carries an SBOM too and is scanned with Trivy, at release time and wee
 To run and verify the [latest release](https://github.com/danielsdian/mcp-obd2/releases/latest):
 
 ```bash
-docker pull ghcr.io/danielsdian/mcp-obd2:v0.1.0
-gh attestation verify oci://ghcr.io/danielsdian/mcp-obd2:v0.1.0 --repo danielsdian/mcp-obd2 \
+docker pull ghcr.io/danielsdian/mcp-obd2:v0.1.1
+gh attestation verify oci://ghcr.io/danielsdian/mcp-obd2:v0.1.1 --repo danielsdian/mcp-obd2 \
   --signer-workflow danielsdian/mcp-obd2/.github/workflows/release-build.yml
-docker run -i --rm ghcr.io/danielsdian/mcp-obd2:v0.1.0   # MCP over stdio
+docker run -i --rm ghcr.io/danielsdian/mcp-obd2:v0.1.1   # MCP over stdio
 
-gh release download v0.1.0 --repo danielsdian/mcp-obd2
+gh release download v0.1.1 --repo danielsdian/mcp-obd2
 sha256sum -c SHA256SUMS
-gh attestation verify mcp-obd2-server-0.1.0.tgz --repo danielsdian/mcp-obd2 \
+gh attestation verify mcp-obd2-server-0.1.1.tgz --repo danielsdian/mcp-obd2 \
   --signer-workflow danielsdian/mcp-obd2/.github/workflows/release-build.yml
 ```
 

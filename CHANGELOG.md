@@ -2,6 +2,13 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com).
 
+## [0.1.1](https://github.com/danielsdian/mcp-obd2/compare/v0.1.0...v0.1.1) (2026-12-27)
+
+
+### Fixed
+
+* patch Alpine packages and drop npm from the runtime image ([#22](https://github.com/danielsdian/mcp-obd2/issues/22)) ([c89d784](https://github.com/danielsdian/mcp-obd2/commit/c89d784169f2d9d46fb168092ee344537b7735e2cc3d3ce65d3af6c134798983))
+
 ## [0.1.0] - 2026-12-27
 
 First release, a prototype: the server offers two static MCP resources and nothing has been validated on a car or an adapter.
