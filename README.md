@@ -19,7 +19,15 @@ Android collector and [Model Context Protocol](https://modelcontextprotocol.io) 
 | Part | Implemented | Not yet |
 | :---- | :---- | :---- |
 | [`android/`](android/README.md) | Command allow-list, PID and trouble code decoding (pure Kotlin) | App, BLE, buffer, upload |
-| [`server/`](server/README.md) | Ingest validation, alert rules, MCP server with two resources, database schema | HTTP ingest, storage, MCP tools, authentication, Docker |
+| [`server/`](server/README.md) | Ingest validation, alert rules, MCP server with two resources, database schema, container image | HTTP ingest, storage, MCP tools, authentication, Docker Compose |
+
+The latest [release](https://github.com/danielsdian/mcp-obd2/releases/latest) runs the server over stdio:
+
+```bash
+docker run -i --rm ghcr.io/danielsdian/mcp-obd2:v0.1.0
+```
+
+Release files and the image carry an SBOM and build provenance: see [how to verify them](docs/installation.md#releases).
 
 ## How it works (planned)
 

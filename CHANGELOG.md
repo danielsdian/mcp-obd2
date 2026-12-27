@@ -4,6 +4,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com).
 
 ## Unreleased
 
+### Changed
+
+- Documentation reviewed against the released state.
+
+### Fixed
+
+- The container image applies the Alpine security fixes and no longer ships npm, Corepack or Yarn.
+
 ## [0.1.0] - 2026-12-27
 
 First release, a prototype: the server offers two static MCP resources and nothing has been validated on a car or an adapter.
