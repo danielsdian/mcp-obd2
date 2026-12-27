@@ -22,7 +22,7 @@ npm run check
 
 ## Install and uninstall the server
 
-The package is not published to a registry yet, so pack it from the clone. It then installs like any npm package, and `--prefix` chooses another location.
+The package is not published to a registry. Download it from the [release](https://github.com/danielsdian/mcp-obd2/releases/tag/v0.1.0), or pack it from a clone. It then installs like any npm package, and `--prefix` chooses another location.
 
 ```bash
 cd mcp-obd2/server
@@ -35,15 +35,18 @@ npm uninstall -g mcp-obd2-server
 
 ## Releases
 
-Pushing a tag `vX.Y.Z` that matches the version in `server/package.json` and `server/src/version.ts` runs [`release.yml`](../.github/workflows/release.yml). It publishes a container image on GitHub Container Registry and a GitHub release with the npm package, its CycloneDX SBOM and `SHA256SUMS`. The image carries an SBOM too and is scanned with Trivy, at release time and weekly from `main`. Image and release files are built and attested by the reusable workflow [`release-build.yml`](../.github/workflows/release-build.yml), with [SLSA](https://slsa.dev) Build Level 3 provenance. No release exists yet.
+Pushing a tag `vX.Y.Z` that matches the version in `server/package.json` and `server/src/version.ts` runs [`release.yml`](../.github/workflows/release.yml). It publishes a container image on GitHub Container Registry and a GitHub release with the npm package, its CycloneDX SBOM and `SHA256SUMS`. The image carries an SBOM too and is scanned with Trivy, at release time and weekly from `main`. Image and release files are built and attested by the reusable workflow [`release-build.yml`](../.github/workflows/release-build.yml), with [SLSA](https://slsa.dev) Build Level 3 provenance. The first release is [v0.1.0](https://github.com/danielsdian/mcp-obd2/releases/tag/v0.1.0).
 
 ```bash
-gh attestation verify oci://ghcr.io/danielsdian/mcp-obd2:vX.Y.Z --repo danielsdian/mcp-obd2 \
+docker pull ghcr.io/danielsdian/mcp-obd2:v0.1.0
+gh attestation verify oci://ghcr.io/danielsdian/mcp-obd2:v0.1.0 --repo danielsdian/mcp-obd2 \
   --signer-workflow danielsdian/mcp-obd2/.github/workflows/release-build.yml
-sha256sum -c SHA256SUMS --ignore-missing
-gh attestation verify mcp-obd2-server-X.Y.Z.tgz --repo danielsdian/mcp-obd2 \
+docker run -i --rm ghcr.io/danielsdian/mcp-obd2:v0.1.0   # MCP over stdio
+
+gh release download v0.1.0 --repo danielsdian/mcp-obd2
+sha256sum -c SHA256SUMS
+gh attestation verify mcp-obd2-server-0.1.0.tgz --repo danielsdian/mcp-obd2 \
   --signer-workflow danielsdian/mcp-obd2/.github/workflows/release-build.yml
-docker run -i --rm ghcr.io/danielsdian/mcp-obd2:vX.Y.Z   # MCP over stdio
 ```
 
 ## Database tests
