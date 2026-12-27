@@ -1,6 +1,6 @@
 {
   "name": "mcp-obd2-server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only MCP server for OBD-II telemetry collected by the mcp-obd2 Android app",
   "type": "module",
   "private": true,
