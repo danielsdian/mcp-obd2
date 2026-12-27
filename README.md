@@ -6,6 +6,7 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/danielsdian/mcp-obd2/badge)](https://scorecard.dev/viewer/?uri=github.com/danielsdian/mcp-obd2)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18806/badge)](https://www.bestpractices.dev/projects/18806)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18806/baseline)](https://www.bestpractices.dev/projects/18806/baseline-1)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=danielsdian_mcp-obd2&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=danielsdian_mcp-obd2)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
 Android collector and [Model Context Protocol](https://modelcontextprotocol.io) server for **read-only** OBD-II car telemetry over Bluetooth LE. The app reads the car through a BLE adapter, buffers offline and uploads over HTTPS; a self-hosted server stores the data in PostgreSQL so an assistant can turn trips into prioritized insights.
