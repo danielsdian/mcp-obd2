@@ -43,10 +43,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           sha256sum -c --strict SHA256SUMS
           for file in *.tgz *.cdx.json SHA256SUMS; do
             gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" \
-              --bundle ./*.intoto.jsonl \
+              --bundle ./*.intoto.jsonl --source-digest "$GITHUB_SHA" \
               --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release-build.yml"
           done
       - name: Create the release
