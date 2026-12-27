@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 Daniel Sterzeck Dian
+# SPDX-License-Identifier: AGPL-3.0-only
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# AI pull request review (CodeRabbit). Advisory only: it does not approve, does not
+# block merges and does not replace the CI checks. Project rules live in AGENTS.md.
+
+language: en-US
+
+chat:
+  allow_non_org_members: false
+
+reviews:
+  profile: chill
+  in_progress_fortune: false
+  suggested_reviewers: false
+  auto_review:
+    # Pull requests stay in draft until signed off: review before signing.
+    drafts: true
+    ignore_usernames:
+      - "dependabot[bot]"
+  # Disabled: bot commits do not carry the maintainer's DCO sign-off.
+  finishing_touches:
+    autofix:
+      enabled: false
+    unit_tests:
+      enabled: false
+    fix_ci:
+      enabled: false
+    resolve_merge_conflict:
+      enabled: false
+  path_instructions:
+    - path: "**"
+      instructions: |
+        Everything in the repository is in English. Flag secrets, tokens, real domains, VINs,
+        locations or trip data. Do not accept invented PIDs, formulas, UUIDs or endpoints: what was
+        neither measured nor documented stays "to verify".
+    - path: "android/**"
+      instructions: |
+        Read-only on the car: every command sent to the adapter goes through CommandAllowList, and
+        widening it needs a maintainer decision. core/ stays pure Kotlin. Decoders return nothing
+        for input they do not understand; they never guess and never throw.
+    - path: "server/**"
+      instructions: |
+        MCP tools are read-only and never take SQL, a URL or a table name from the model. The server
+        never sends a raw OBD command to the app. Validation errors report paths and codes, never
+        received values. An upload format change updates src/ingest.ts, docs/data-format.md and
+        db/schema.sql together. No VIN and no GPS.
+    - path: ".github/workflows/**"
+      instructions: |
+        Every uses: is pinned to a full commit SHA with the version in a comment, unless the file
+        itself notes an exception and why. Least-privilege permissions, persist-credentials: false
+        on checkouts, lockfile installs, no untrusted input interpolated into run: and no [skip ci].
+    - path: "server/Dockerfile"
+      instructions: |
+        Stable base image tag pinned by digest, non-root user, slim final image.
