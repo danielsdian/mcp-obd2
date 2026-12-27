@@ -4,7 +4,7 @@ This project reads data from a car and stores trip history, so safety and privac
 
 ## Supported versions
 
-There is no release yet. Only `main` receives fixes.
+Only the latest [release](https://github.com/danielsdian/mcp-obd2/releases) and `main` receive fixes.
 
 ## Reporting a vulnerability
 

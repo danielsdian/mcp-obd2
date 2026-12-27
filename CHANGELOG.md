@@ -1,8 +1,12 @@
 # Changelog
 
-Format based on [Keep a Changelog](https://keepachangelog.com). No release yet.
+Format based on [Keep a Changelog](https://keepachangelog.com).
 
 ## Unreleased
+
+## [0.1.0] - 2026-12-27
+
+First release, a prototype: the server offers two static MCP resources and nothing has been validated on a car or an adapter.
 
 ### Added
 
@@ -16,6 +20,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com). No release yet.
 - OpenSSF Best Practices (passing) and Baseline (level 1) badges.
 - Auto-merge for the maintainer's pull requests and for minor and patch Dependabot updates.
 - Release workflow for version tags: container image and npm package with build provenance.
+- Releases carry a CycloneDX SBOM and `SHA256SUMS`, and the container image is scanned with Trivy.
 - SonarQube Cloud analysis with server and Kotlin coverage.
 - Written policies for secrets, access reviews, code review and dependency and static analysis findings, and a list of small tasks for newcomers.
 - The server removes the `__proto__` accessor at startup, and the repeatable build check also covers the npm package.
@@ -26,3 +31,5 @@ Format based on [Keep a Changelog](https://keepachangelog.com). No release yet.
 - Every commit needs a DCO sign-off, not only commits from forks.
 - Coding style, secure design argument, continuity arrangement and a 12-month roadmap are documented.
 - The build is checked to be repeatable, and the server can be packed and installed with npm.
+
+[0.1.0]: https://github.com/danielsdian/mcp-obd2/releases/tag/v0.1.0
