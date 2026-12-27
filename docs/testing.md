@@ -36,4 +36,4 @@ The [OpenSSF Best Practices entry](https://www.bestpractices.dev/projects/18806)
 
 `release.yml` runs only on version tags (see [installation](installation.md#releases)) and builds through the reusable `release-build.yml`; the `lint` job builds the container image on every change.
 
-Not set up, because it needs an account and a token: SonarQube Cloud.
+SonarQube Cloud analyzes every pull request and push to `main` with the coverage of both modules (`sonarcloud.yml`, signed in by OIDC, no stored token) and applies its quality gate.
