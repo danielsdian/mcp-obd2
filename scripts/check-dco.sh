@@ -4,7 +4,8 @@
 # Checks the DCO sign-off of commits. Usage: check-dco.sh <base> <head>
 # Every non-merge commit needs a "Signed-off-by: Name <email>" with the author's or committer's
 # e-mail. A sign-off in the name of an AI assistant is not accepted: the DCO is a person's statement.
-# DCO_BOT_PR=1 (set by CI for pull requests opened by Dependabot): no person writes those commits.
+# DCO_BOT_PR=1 (set by CI for pull requests opened by Dependabot or by the release-please App): no
+# person writes those commits.
 # DCO_MODE=presence (push to main): the squash commit only needs a person's sign-off line anywhere
 # in its message.
 set -euo pipefail
@@ -12,7 +13,7 @@ set -euo pipefail
 base=${1:?usage: check-dco.sh <base> <head>}
 head=${2:?usage: check-dco.sh <base> <head>}
 if [[ "${DCO_BOT_PR:-}" == "1" ]]; then
-  echo "Dependabot pull request: no DCO sign-off required."
+  echo "Bot pull request: no DCO sign-off required."
   exit 0
 fi
 

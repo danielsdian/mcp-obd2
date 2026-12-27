@@ -6,6 +6,11 @@ name: Release build
 
 on:
   workflow_call:
+    inputs:
+      tag:
+        description: Release tag (vX.Y.Z)
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -23,11 +28,16 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.tag }}
           persist-credentials: false
-      - name: Tag matches the version
+      # The provenance names the commit of the run (GITHUB_SHA), so the tag has to point at it.
+      - name: Tag matches the commit and the version
+        env:
+          TAG: ${{ inputs.tag }}
         run: |
-          test "$GITHUB_REF_NAME" = "v$(jq -r .version server/package.json)"
-          grep -qF "\"${GITHUB_REF_NAME#v}\"" server/src/version.ts
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$TAG" = "v$(jq -r .version server/package.json)"
+          grep -qF "\"${TAG#v}\"" server/src/version.ts
       # The arm64 image runs npm on an emulated CPU.
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -44,7 +54,7 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           sbom: true
-          tags: ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+          tags: ghcr.io/${{ github.repository }}:${{ inputs.tag }}
       # Findings go to code scanning. Neither they nor a scanner outage stop the release.
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         continue-on-error: true
@@ -87,11 +97,16 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.tag }}
           persist-credentials: false
-      - name: Tag matches the version
+      # The provenance names the commit of the run (GITHUB_SHA), so the tag has to point at it.
+      - name: Tag matches the commit and the version
+        env:
+          TAG: ${{ inputs.tag }}
         run: |
-          test "$GITHUB_REF_NAME" = "v$(jq -r .version server/package.json)"
-          grep -qF "\"${GITHUB_REF_NAME#v}\"" server/src/version.ts
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$TAG" = "v$(jq -r .version server/package.json)"
+          grep -qF "\"${TAG#v}\"" server/src/version.ts
       # No dependency cache: a release is built from a clean install.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -145,7 +160,8 @@ jobs:
       - name: Name the provenance file
         env:
           BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
-        run: cp "$BUNDLE" "mcp-obd2-server-${GITHUB_REF_NAME#v}.intoto.jsonl"
+          TAG: ${{ inputs.tag }}
+        run: cp "$BUNDLE" "mcp-obd2-server-${TAG#v}.intoto.jsonl"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-provenance

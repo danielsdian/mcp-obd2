@@ -22,7 +22,9 @@ npm run check
 
 ## Install and uninstall the server
 
-The package is not published to a registry. Download it from the [release](https://github.com/danielsdian/mcp-obd2/releases/tag/v0.1.0), or pack it from a clone. It then installs like any npm package, and `--prefix` chooses another location.
+<!-- x-release-please-start-version -->
+
+The package is not published to a registry. Download it from the [latest release](https://github.com/danielsdian/mcp-obd2/releases/latest), or pack it from a clone. It then installs like any npm package, and `--prefix` chooses another location.
 
 ```bash
 cd mcp-obd2/server
@@ -33,9 +35,17 @@ mcp-obd2 # MCP server over stdio; Ctrl+C to stop
 npm uninstall -g mcp-obd2-server
 ```
 
+<!-- x-release-please-end -->
+
 ## Releases
 
-Pushing a tag `vX.Y.Z` that matches the version in `server/package.json` and `server/src/version.ts` runs [`release.yml`](../.github/workflows/release.yml). It publishes a container image on GitHub Container Registry and a GitHub release with the npm package, its CycloneDX SBOM and `SHA256SUMS`. The image carries an SBOM too and is scanned with Trivy, at release time and weekly from `main`. Image and release files are built and attested by the reusable workflow [`release-build.yml`](../.github/workflows/release-build.yml), with [SLSA](https://slsa.dev) Build Level 3 provenance. The first release is [v0.1.0](https://github.com/danielsdian/mcp-obd2/releases/tag/v0.1.0). Release tags cannot be moved or deleted, so a fix ships as a new version.
+[release-please](https://github.com/googleapis/release-please) keeps a release pull request open with the next version, computed from the Conventional Commits, and its changelog. Merging that pull request creates the tag `vX.Y.Z` and a draft release; [`release.yml`](../.github/workflows/release.yml) then publishes a container image on GitHub Container Registry, attaches the npm package, its CycloneDX SBOM, `SHA256SUMS` and provenance to the release, and publishes it. Nothing is published before that merge.
+
+The image carries an SBOM too and is scanned with Trivy, at release time and weekly from `main`. Image and release files are built and attested by the reusable workflow [`release-build.yml`](../.github/workflows/release-build.yml), with [SLSA](https://slsa.dev) Build Level 3 provenance. Release tags cannot be moved or deleted, so a fix ships as a new version.
+
+<!-- x-release-please-start-version -->
+
+To run and verify the [latest release](https://github.com/danielsdian/mcp-obd2/releases/latest):
 
 ```bash
 docker pull ghcr.io/danielsdian/mcp-obd2:v0.1.0
@@ -48,6 +58,8 @@ sha256sum -c SHA256SUMS
 gh attestation verify mcp-obd2-server-0.1.0.tgz --repo danielsdian/mcp-obd2 \
   --signer-workflow danielsdian/mcp-obd2/.github/workflows/release-build.yml
 ```
+
+<!-- x-release-please-end -->
 
 ## Database tests
 
