@@ -34,7 +34,7 @@ The server and the app have no credentials yet. Per-device upload tokens are pla
 
 **Dependencies.** Vulnerabilities follow the deadlines above, and licenses follow the [dependency rules](CONTRIBUTING.md#dependencies). No release is published with an open dependency vulnerability of moderate severity or higher, a dependency flagged as malware or one with a license that is not allowed. The only exception is a finding that does not affect this project, with the reason written when the alert is dismissed and in the release notes.
 
-**Static analysis** (CodeQL, zizmor, Biome, ktlint) runs on every pull request. A change must not be merged with a failing zizmor, Biome or ktlint check, a CodeQL error, or a CodeQL security alert rated high or critical. Medium security alerts are fixed or assessed within 60 days, lower ones when that code is next changed. A false positive or a finding that cannot be exploited is dismissed, or suppressed in the code, with a written reason.
+**Static analysis** (CodeQL, SonarQube Cloud, zizmor, Biome, ktlint) runs on every pull request. A change must not be merged with a failing zizmor, Biome or ktlint check, a failing SonarQube Cloud quality gate, a CodeQL error, or a CodeQL security alert rated high or critical. Medium security alerts are fixed or assessed within 60 days, lower ones when that code is next changed. A false positive or a finding that cannot be exploited is dismissed, or suppressed in the code, with a written reason.
 
 ## What counts as a vulnerability
 
@@ -49,9 +49,11 @@ The threat model is in the [assurance case](ASSURANCE_CASE.md).
 
 | Check | When | Effect |
 | :---- | :---- | :---- |
-| Dependabot (npm, Gradle, Actions) | Weekly and on alerts | Updates follow the deadlines above |
+| Dependabot (npm, Gradle, Actions, Docker) | Weekly and on alerts | Updates follow the deadlines above |
 | `dependency-review.yml` | Every pull request | Fails on a new dependency with a moderate or higher vulnerability |
 | CodeQL (`codeql.yml`: Actions, TypeScript, Kotlin) | Every pull request, push to `main` and weekly | Alerts in the Security tab |
+| SonarQube Cloud (`sonarcloud.yml`) | Every pull request and push to `main` | Quality gate required to merge |
+| Trivy (`trivy.yml`, `release-build.yml`) | Container image: weekly, when it changes and at each release | Findings in the Security tab |
 | Secret scanning with push protection | Every push | Blocks known secret formats |
 | OpenSSF Scorecard | Push to `main` and weekly | Results in the Security tab and in the [public report](https://scorecard.dev/viewer/?uri=github.com/danielsdian/mcp-obd2) |
 | zizmor (lint job) | Every pull request and push | Fails on workflow weaknesses |

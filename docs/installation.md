@@ -1,6 +1,6 @@
 # Installation
 
-There is nothing to install on a phone or a car yet. This sets up the development environment.
+There is nothing to install on a phone or a car yet. This covers the development environment, the released server and how releases are made.
 
 ## Requirements
 
@@ -35,7 +35,7 @@ npm uninstall -g mcp-obd2-server
 
 ## Releases
 
-Pushing a tag `vX.Y.Z` that matches the version in `server/package.json` and `server/src/version.ts` runs [`release.yml`](../.github/workflows/release.yml). It publishes a container image on GitHub Container Registry and a GitHub release with the npm package, its CycloneDX SBOM and `SHA256SUMS`. The image carries an SBOM too and is scanned with Trivy, at release time and weekly from `main`. Image and release files are built and attested by the reusable workflow [`release-build.yml`](../.github/workflows/release-build.yml), with [SLSA](https://slsa.dev) Build Level 3 provenance. The first release is [v0.1.0](https://github.com/danielsdian/mcp-obd2/releases/tag/v0.1.0).
+Pushing a tag `vX.Y.Z` that matches the version in `server/package.json` and `server/src/version.ts` runs [`release.yml`](../.github/workflows/release.yml). It publishes a container image on GitHub Container Registry and a GitHub release with the npm package, its CycloneDX SBOM and `SHA256SUMS`. The image carries an SBOM too and is scanned with Trivy, at release time and weekly from `main`. Image and release files are built and attested by the reusable workflow [`release-build.yml`](../.github/workflows/release-build.yml), with [SLSA](https://slsa.dev) Build Level 3 provenance. The first release is [v0.1.0](https://github.com/danielsdian/mcp-obd2/releases/tag/v0.1.0). Release tags cannot be moved or deleted, so a fix ships as a new version.
 
 ```bash
 docker pull ghcr.io/danielsdian/mcp-obd2:v0.1.0

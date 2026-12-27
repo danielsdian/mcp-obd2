@@ -34,6 +34,7 @@ flowchart LR
 | Measured data stays apart from hypotheses | Separate fields in every insight | `insights.test.ts` |
 | No secrets or vehicle data in the repository | `.gitignore`, repository rules, push protection | `repository.test.ts` |
 | Dependencies and Actions are controlled | Lockfile, pinned Actions, dependency review | `repository.test.ts`, `dependency-review.yml` |
+| Released artifacts can be traced to the source | SLSA Build Level 3 provenance, SBOM and checksums; tags cannot be moved | `release-build.yml`, the verification step in `release.yml`, tag ruleset |
 
 ## Secure design principles
 
@@ -56,7 +57,7 @@ Complete mediation is **planned**: there is no app yet to route every command th
 | Sensitive data in error messages (CWE-209) | Errors carry only paths and codes, never received values |
 | Prototype pollution (CWE-1321) | The `__proto__` accessor is removed at startup (`harden.ts`) and unknown upload fields are rejected |
 | Hard-coded credentials (CWE-798) | Secret scanning with push protection and a repository test |
-| Vulnerable or unwanted dependencies (CWE-1395) | Lockfile, Actions pinned by commit, dependency review and Dependabot |
+| Vulnerable or unwanted dependencies (CWE-1395) | Lockfile, Actions pinned by commit, dependency review, Dependabot and Trivy scans of the container image |
 | SQL and command injection (CWE-89, CWE-78) | No code builds a query or runs a shell from input today; parameterized queries are **planned** with the storage layer |
 
 ## Planned, not yet enforced

@@ -7,6 +7,7 @@
 | Property tests | `server/test/properties.test.ts` | Random input with fast-check |
 | MCP contract | `server/test/server.test.ts` | Instructions, resources, no tools |
 | PID catalog | `server/test/catalog.test.ts` | Catalog, `docs/obd2.md` and test vectors agree |
+| Process hardening | `server/test/harden.test.ts` | The `__proto__` accessor is removed |
 | Repository rules | `server/test/repository.test.ts` | SPDX headers, no secrets or VIN, pinned Actions, links |
 | DCO script | `server/test/dco.test.ts` | Which sign-offs are accepted |
 | Database | `server/test/db/schema.test.ts` | The schema on a real PostgreSQL |
@@ -29,10 +30,14 @@
 | `DCO` | Sign-off on every commit of a pull request (Dependabot exempt) |
 | `DCO (commit on main)` | The squash commit kept a person's sign-off |
 | `dependency review` | New vulnerable dependencies |
+| `analyze` (`codeql.yml`) | CodeQL on Actions, TypeScript and Kotlin |
+| `SonarQube` (`sonarcloud.yml`) | Analysis with coverage; its quality gate is required to merge |
 
 Scorecard runs after merge and weekly, and publishes its score. CodeQL runs from `codeql.yml` on pull requests, pushes to `main` and weekly, with a manual Gradle build for Kotlin. Kotlin stays at 2.4.x until CodeQL supports a newer version.
 
 The [OpenSSF Best Practices entry](https://www.bestpractices.dev/projects/18806) is a self-assessment, updated by hand when an answer changes.
+
+`trivy.yml` scans the container image built from `main` weekly and when the Dockerfile, the server lockfile or the workflow changes; findings go to the Security tab.
 
 `release.yml` runs only on version tags (see [installation](installation.md#releases)) and builds through the reusable `release-build.yml`; the `lint` job builds the container image on every change.
 
