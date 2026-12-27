@@ -43,6 +43,29 @@ cd ../android && gradle check
 - **Maintainer's account, agents included:** [`auto-merge.yml`](.github/workflows/auto-merge.yml) merges (squash) once the required checks pass. Drafts are left alone until marked as ready.
 - **Dependabot:** minor and patch updates are merged the same way; major updates wait for the maintainer.
 
+### Code review
+
+Review happens on the pull request, against this list:
+
+- the change does what the title says and fits the [architecture](docs/architecture.md);
+- new features and fixes come with tests;
+- nothing writes to the car or widens the command allow-list without an issue and a decision record;
+- no secrets or real vehicle data;
+- input is validated, and errors do not echo received values;
+- new dependencies are justified and their license is allowed;
+- documentation and [CHANGELOG](CHANGELOG.md) are up to date.
+
+To be accepted, a pull request needs the required checks green, the DCO sign-off and every review comment answered. The maintainer reviews external contributions before merging them. With a single maintainer there is no second reviewer for the maintainer's own pull requests: the author reads the whole diff against the list above before marking the pull request ready, which lets it merge. Dependabot's minor and patch updates merge on green checks without a review.
+
+## Small tasks for newcomers
+
+Code from others is not merged yet (see [license of contributions](#license-of-contributions)), so these are done by opening an issue. None needs to know the code, and none may include a VIN, plate or location.
+
+- Report which standard PIDs your car supports: model, year, engine and the answers to `0100`, `0120` and `0140`.
+- Report how your ELM327 adapter handles the [adapter commands](docs/obd2.md#allowed-commands): make and model, the answers to `ATI` and `ATDPN`, and anything that fails.
+- Report a trouble code that your scan tool shows differently from this project's decoder, with the raw answer to mode `03`, `07` or `0A`.
+- Point out a documentation step that is wrong or unclear.
+
 ## Coding style
 
 | Language | Style | Enforced by |

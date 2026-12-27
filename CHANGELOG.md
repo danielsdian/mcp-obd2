@@ -16,6 +16,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com). No release yet.
 - OpenSSF Best Practices (passing) and Baseline (level 1) badges.
 - Auto-merge for the maintainer's pull requests and for minor and patch Dependabot updates.
 - Release workflow for version tags: container image and npm package with build provenance.
+- Written policies for secrets, access reviews, code review and dependency and static analysis findings, and a list of small tasks for newcomers.
+- The server removes the `__proto__` accessor at startup, and the repeatable build check also covers the npm package.
 
 ### Changed
 
