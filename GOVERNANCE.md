@@ -18,6 +18,15 @@ mcp-obd2 is a small project with a single maintainer.
 
 Only the maintainer administers the repository and its secrets (and, if the continuity arrangement below takes effect, the trusted person). New permissions are granted only for a concrete need, at the lowest level that covers it.
 
+Before anyone gets write, maintain or admin access, or access to secrets, the maintainer reviews the request and confirms:
+
+- who the person is, through a channel other than the GitHub account itself;
+- previous work in the project that justifies the access;
+- two-factor authentication on the account;
+- agreement with [CONTRIBUTING.md](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
+
+The decision and the level are recorded by a pull request that adds the person to the roles above. Access is reviewed every 12 months and removed when no longer needed. A new GitHub App or token is checked the same way for what it can read and write before it is installed or created.
+
 ## Continuity
 
 Everything needed to work on the project is in this repository, and it depends on no service of the maintainer. Anyone can fork it and continue with the whole history, under the AGPL-3.0.
