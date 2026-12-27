@@ -73,6 +73,17 @@ describe("supply chain", () => {
   });
 });
 
+describe("DCO exemption of the release pull request", () => {
+  const ci = read(".github/workflows/ci.yml");
+
+  it("goes by branch, repository and bot author, never by the App's name", () => {
+    expect(ci).not.toContain("release-please[bot]");
+    expect(ci).toContain("startsWith(github.head_ref, 'release-please--')");
+    expect(ci).toContain("github.event.pull_request.head.repo.full_name == github.repository");
+    expect(ci).toContain("github.event.pull_request.user.type == 'Bot'");
+  });
+});
+
 describe("auto-merge", () => {
   const maintainer = read(".github/workflows/auto-merge.yml");
   const dependabot = read(".github/workflows/dependabot-auto-merge.yml");

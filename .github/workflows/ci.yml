@@ -148,7 +148,9 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           # Decided by who opened the pull request, never by a commit e-mail, which can be forged.
-          DCO_BOT_PR: ${{ (github.event.pull_request.user.login == 'dependabot[bot]' || github.event.pull_request.user.login == 'mcp-imobiliarias-release-please[bot]') && '1' || '' }}
+          # The release pull request is recognised by its branch, so renaming the App does not break it:
+          # only a bot, on a release-please branch of this repository (never a fork).
+          DCO_BOT_PR: ${{ (github.event.pull_request.user.login == 'dependabot[bot]' || (startsWith(github.head_ref, 'release-please--') && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.type == 'Bot')) && '1' || '' }}
 
   # After the merge: fails on main if the squash commit lost its sign-off.
   dco-main:
@@ -157,7 +159,8 @@ jobs:
     if: >-
       github.event_name == 'push' &&
       github.event.head_commit.author.username != 'dependabot[bot]' &&
-      github.event.head_commit.author.username != 'mcp-imobiliarias-release-please[bot]'
+      !(startsWith(github.event.head_commit.message, 'chore: release') &&
+      endsWith(github.event.head_commit.author.username, '[bot]'))
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
