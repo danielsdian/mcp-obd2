@@ -62,10 +62,10 @@ A generic starting point, **to calibrate** with data from the car itself. Not th
 | Coolant | critical | above 110 °C for more than 30 s |
 | Coolant | attention | above 105 °C for more than 2 min |
 | Long term fuel trim | attention | beyond ±10% for at least 2 min |
-| Voltage with the engine running | attention | below 13.0 V or above 15.0 V for more than 1 min |
+| Control module voltage (PID `42`) with the engine running | attention | below 13.0 V or above 15.0 V for more than 1 min |
 | New pending trouble code | preventive | any code |
 
-A gap of more than 90 s between samples breaks a streak. Some cars vary the charging voltage on purpose, so that threshold can raise false positives.
+A gap of more than 90 s between samples breaks a streak. Some cars vary the charging voltage on purpose, so that threshold can raise false positives. The adapter's own reading (`ATRV`) is not judged: it is not calibrated against PID `42`.
 
 ### Engine state (planned)
 

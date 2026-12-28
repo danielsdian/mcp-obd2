@@ -57,7 +57,7 @@ Trouble codes: Modes `03` (stored), `07` (pending) and `0A` (permanent), at the 
 
 `ATRV` returns the voltage measured by the adapter itself at the port, useful when PID `42` does not exist.
 
-Voltage *(Phase 0)*: use PID `42` (control module voltage) whenever it is supported. The adapter's own reading was more than 1 V lower than the control module's, so `ATRV` values are labelled as such and are not compared with the same thresholds until calibrated. The [voltage rule](mcp.md#starting-thresholds) still does that when a session has no PID `42`.
+Voltage *(Phase 0)*: use PID `42` (control module voltage) whenever it is supported. The adapter's own reading was more than 1 V lower than the control module's, so `ATRV` values are labelled as such and are not compared with the same thresholds until calibrated. The [voltage rule](mcp.md#starting-thresholds) only uses PID `42`, so a session without it raises no voltage insight.
 
 ## Allowed commands
 

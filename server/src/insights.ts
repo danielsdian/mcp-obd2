@@ -119,7 +119,10 @@ function fuelTrim(samples: readonly Sample[]): Insight[] {
   });
 }
 
-/** Module voltage (PID 42), or the adapter's own reading when the car does not support it. */
+/**
+ * Module voltage (PID 42) only. The adapter's own reading (ATRV) can differ from it and is not calibrated,
+ * so it is never compared with these thresholds.
+ */
 function voltage(samples: readonly Sample[]): Insight[] {
   const { below, above, seconds } = THRESHOLDS.voltageRunning;
   const rpm = series(samples, "0C");
@@ -127,8 +130,7 @@ function voltage(samples: readonly Sample[]): Insight[] {
     const last = rpm.filter((r) => r.t <= t).at(-1);
     return last !== undefined && last.value > 0 && t - last.t <= THRESHOLDS.maxGapSeconds;
   };
-  const module = series(samples, "42");
-  const points = module.length > 0 ? module : series(samples, "ATRV");
+  const points = series(samples, "42");
   const rules = [
     { label: `below ${below.toFixed(1)} V`, match: (v: number) => v < below },
     { label: `above ${above.toFixed(1)} V`, match: (v: number) => v > above },
