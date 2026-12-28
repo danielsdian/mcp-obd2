@@ -10,7 +10,8 @@ Intentions, not promises. This covers the next 12 months, through December 2027.
 
 ## Next
 
-- MVP: Android app, HTTP ingest, storage, read-only MCP tools and Docker Compose.
+- MVP: Android app, HTTP ingest, storage, read-only telemetry MCP tools and Docker Compose.
+- Maintenance and fuel log ([ADR 0005](docs/adr/0005-maintenance-and-fuel-log.md)).
 
 ## Later
 

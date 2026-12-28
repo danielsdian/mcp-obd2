@@ -38,7 +38,7 @@ flowchart LR
   app -- "HTTPS + device token" --> ing["Ingest"]
   subgraph vps["VPS (Docker, behind a reverse proxy)"]
     ing --> db[("PostgreSQL")]
-    db --> mcp["MCP server<br/>read-only"]
+    db <--> mcp["MCP server<br/>telemetry read-only"]
   end
   mcp <--> ai["Assistant"]
 ```
@@ -74,7 +74,7 @@ Step by step, including the database tests: [Installation](docs/installation.md)
 
 ## Project rules
 
-- Read-only: no UDS and no writes to the car.
+- Read-only on the car: no UDS and no writes. The only planned MCP writes go to the [maintenance and fuel log](docs/adr/0005-maintenance-and-fuel-log.md) in the database, after confirmation.
 - No interaction while driving: collect in the background, analyse afterwards.
 - No real data in the repository (trip logs, VIN, location, tokens, domains).
 - OBD-II does not see everything: noise, suspension, brakes and leaks do not show up in PIDs.

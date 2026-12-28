@@ -41,7 +41,8 @@ reviews:
         for input they do not understand; they never guess and never throw.
     - path: "server/**"
       instructions: |
-        MCP tools are read-only and never take SQL, a URL or a table name from the model. The server
+        MCP tools are read-only, except the maintenance and fuel log tools of ADR 0005, which write only
+        those tables after a preview and a confirmation. No tool takes SQL, a URL or a table name. The server
         never sends a raw OBD command to the app. Validation errors report paths and codes, never
         received values. An upload format change updates src/ingest.ts, docs/data-format.md and
         db/schema.sql together. No VIN and no GPS.

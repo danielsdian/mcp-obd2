@@ -17,7 +17,7 @@ Alert rules in `server/src/insights.ts`; upload contract in `server/src/ingest.t
 1. **Read-only on the car.** The app only sends the commands listed in [`docs/obd2.md`](docs/obd2.md#allowed-commands). Mode 04, UDS and any write need a maintainer decision.
 2. **The server never sends a raw OBD command** to the app.
 3. **No secrets and no real data.** No `.env`, tokens, domains, VIN, location or trip CSV. Use `mcp.example.com`.
-4. **Data minimization.** No VIN and no GPS in the MVP.
+4. **Data minimization.** No VIN and no GPS in the MVP, and no plate or tax ID in the maintenance and fuel log.
 5. **Measured versus hypothesis.** Every insight keeps the measured data apart from the interpretation.
 6. **Do not invent** PIDs, formulas, UUIDs or endpoints: what was neither measured nor documented stays "to verify".
 

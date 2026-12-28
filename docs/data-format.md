@@ -43,3 +43,5 @@ Fictitious example.
 ## Database
 
 The proposed schema is in [`server/db/schema.sql`](../server/db/schema.sql). Retention of raw samples is configurable; per-trip summaries can be kept longer.
+
+The maintenance and fuel log ([ADR 0005](adr/0005-maintenance-and-fuel-log.md)) is in the same database and is not part of the upload: it comes in through MCP. It is kept until the owner removes it, apart from the retention of samples. `odometer_history` is a view over readings, services and refuelings.
