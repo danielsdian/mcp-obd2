@@ -2,6 +2,13 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com).
 
+## [0.1.2](https://github.com/danielsdian/mcp-obd2/compare/v0.1.1...v0.1.2) (2026-12-28)
+
+
+### Fixed
+
+* stop judging the adapter voltage with the control module thresholds ([#40](https://github.com/danielsdian/mcp-obd2/issues/40)) ([367b2ac](https://github.com/danielsdian/mcp-obd2/commit/367b2ac547a0ae6e15112388c0eb8949fe0a72d4e3d60f6f710e5854a7c9818d))
+
 ## [0.1.1](https://github.com/danielsdian/mcp-obd2/compare/v0.1.0...v0.1.1) (2026-12-27)
 
 
