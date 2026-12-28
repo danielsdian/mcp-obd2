@@ -65,9 +65,15 @@ describe("charging voltage", () => {
     expect(rules(run("42", 12.2, 90))).toEqual([]);
   });
 
-  it("falls back to the adapter reading when PID 42 is absent", () => {
-    expect(rules([...running, ...run("ATRV", 12.4, 70)])).toEqual([["charging_voltage", "attention"]]);
+  it.each([12.4, 15.4])("does not judge the uncalibrated adapter reading of %f V", (value) => {
+    expect(rules([...running, ...run("ATRV", value, 70)])).toEqual([]);
+  });
+
+  it("uses PID 42 even when the adapter reading disagrees", () => {
     expect(rules([...running, ...run("42", 14.1, 70), ...run("ATRV", 12.4, 70)])).toEqual([]);
+    expect(rules([...running, ...run("42", 12.4, 70), ...run("ATRV", 14.1, 70)])).toEqual([
+      ["charging_voltage", "attention"],
+    ]);
   });
 });
 
