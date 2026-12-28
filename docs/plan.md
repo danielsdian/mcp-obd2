@@ -18,7 +18,8 @@ Result: the list of PIDs and the rate that define the MVP polling.
 - [ ] App: BLE connection, reconnection, grouped polling and offline buffer.
 - [ ] App: batch upload with a per-device token.
 - [ ] Server: HTTP ingest, storage and Docker Compose.
-- [ ] Server: read-only MCP tools with authentication.
+- [ ] Server: read-only telemetry MCP tools with authentication.
+- [ ] Server: maintenance and fuel log tools ([ADR 0005](adr/0005-maintenance-and-fuel-log.md)); they do not depend on the adapter.
 - [ ] Trip summary and alerts (critical, attention, preventive).
 
 Already in place: [database schema](../server/db/schema.sql), upload validation, alert rules, command allow-list, decoding and tests.

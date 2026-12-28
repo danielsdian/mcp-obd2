@@ -7,8 +7,8 @@
 | BLE adapter (Vgate iCar Pro) | Translates ELM327-style commands to the car bus |
 | Android app | Connects, polls, buffers locally and uploads in batches |
 | Ingest | Authenticates the device, validates and stores batches |
-| PostgreSQL | History of sessions, samples and trouble codes |
-| MCP server | Read-only queries over the history |
+| PostgreSQL | History of sessions, samples and trouble codes; maintenance and fuel log |
+| MCP server | Queries over the history; confirmed writes to the maintenance and fuel log only |
 
 ## Flow
 

@@ -10,6 +10,7 @@ Why the project can be trusted to read a car and keep its history without endang
 | The driver | Distraction | An alert that asks for a tap while driving |
 | Privacy | Exposure of identity or movement | VIN or location stored or returned |
 | History | Access or forgery by third parties | Someone uploads or reads trips without a token |
+| Maintenance log | Wrong or injected entries | Text in a scanned invoice tries to make the assistant save or void records |
 | The assistant | Guesses presented as facts | A fuel trim value reported as a diagnosis |
 
 ## Trust boundaries
@@ -19,7 +20,7 @@ flowchart LR
   car["Car bus"] --- adp["BLE adapter (untrusted input)"]
   adp --- app["Android app"]
   app -->|"1 HTTPS, device token"| srv["Server"]
-  srv -->|"2 read-only MCP"| ai["Model (untrusted input)"]
+  srv <-->|"2 MCP: read, confirmed log writes (planned)"| ai["Model (untrusted input)"]
 ```
 
 ## Enforced today
@@ -63,7 +64,8 @@ Complete mediation is **planned**: there is no app yet to route every command th
 ## Planned, not yet enforced
 
 - The app routes every command through the allow-list (there is no app yet).
-- TLS, per-device tokens stored as hashes, authenticated MCP, database with no exposed port and a read-only role.
+- TLS, per-device tokens stored as hashes, authenticated MCP, database with no exposed port and an MCP role that only reads telemetry.
+- Writes to the maintenance and fuel log need a preview and a confirmation, and cannot reach the car ([ADR 0005](docs/adr/0005-maintenance-and-fuel-log.md)).
 - Token protected by the Android Keystore.
 - Nothing requires interaction while driving.
 

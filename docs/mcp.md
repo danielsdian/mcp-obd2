@@ -1,6 +1,6 @@
 # MCP server
 
-The server answers over stdio today. Streamable HTTP with authentication comes with the MVP. Everything is read-only, with short, paginated answers. The assistant replies in whatever language the user writes in.
+The server answers over stdio today. Streamable HTTP with authentication comes with the MVP. Telemetry is read-only; the only planned writes are to the [maintenance and fuel log](#log-tools-planned), after a preview and a confirmation. Nothing writes to the car. Answers are short and paginated. The assistant replies in whatever language the user writes in.
 
 ## Tools (planned)
 
@@ -12,6 +12,23 @@ The server answers over stdio today. Streamable HTTP with authentication comes w
 | `get_series` | Series of one PID in a trip, resampled |
 | `list_dtcs` | Trouble codes in a period, with first and last occurrence |
 | `get_trend` | How a metric changes between trips |
+
+## Log tools (planned)
+
+Maintenance and fuel history, kept in the database ([ADR 0005](adr/0005-maintenance-and-fuel-log.md)).
+
+| Tool | Access | Does |
+| :---- | :---- | :---- |
+| `list_service_history` | read | Services and quotes, filtered by period, odometer or part |
+| `list_refuelings` | read | Refuelings in a period |
+| `fuel_report` | read | km/L and cost per km, tank to tank, by fuel; per-trip OBD-II estimates apart, when the car supports it |
+| `add_service_record` | write | A service and its items, optionally closing a quote |
+| `add_quote` | write | A quote and its items |
+| `add_refueling` | write | Date, odometer, litres, amount, gasoline or ethanol, full tank or not |
+| `add_odometer_reading` | write | Date and odometer |
+| `void_record` | write | Marks a wrong record as void |
+
+Every write tool is called twice: the first call returns a preview and writes nothing, the second sends the preview id with `confirm: true`. Write tools are annotated as not read-only, so the client can ask the user to approve them.
 
 ## Resources (implemented)
 
