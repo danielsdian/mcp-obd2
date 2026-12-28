@@ -1,8 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Daniel Sterzeck Dian
 # SPDX-License-Identifier: AGPL-3.0-only
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
-# AI pull request review (CodeRabbit). Advisory only: it does not approve, does not
-# block merges and does not replace the CI checks. Project rules live in AGENTS.md.
+# AI pull request review (CodeRabbit), strict mode: requests changes while findings or failed
+# pre-merge checks remain and approves once they are resolved. It does not merge and does
+# not replace the CI checks. Project rules live in AGENTS.md.
 
 language: en-US
 
@@ -10,12 +11,15 @@ chat:
   allow_non_org_members: false
 
 reviews:
-  profile: chill
+  profile: assertive
+  auto_approvals:
+    enabled: true
   in_progress_fortune: false
   suggested_reviewers: false
   auto_review:
     # Pull requests stay in draft until signed off: review before signing.
     drafts: true
+    auto_pause_after_reviewed_commits: 0
     ignore_usernames:
       - "dependabot[bot]"
   # Disabled: bot commits do not carry the maintainer's DCO sign-off.
@@ -28,6 +32,30 @@ reviews:
       enabled: false
     resolve_merge_conflict:
       enabled: false
+  # Pre-merge checks: up to five per review are included in the plan.
+  pre_merge_checks:
+    title:
+      mode: error
+      requirements: "Conventional Commits (feat, fix, docs, ci, deps or another valid type), matching the diff."
+    description:
+      mode: error
+    docstrings:
+      mode: "off"
+    issue_assessment:
+      mode: "off"
+    custom_checks:
+      - name: "No secrets or real data"
+        mode: error
+        instructions: >-
+          Fails if the pull request adds a secret, token, real domain, VIN, location, plate, tax ID or trip data. Do not repeat the value.
+      - name: "Read-only on the car"
+        mode: error
+        instructions: >-
+          Fails if the pull request widens the command allow-list, writes to the car, sends a raw OBD command from the server, or adds a server write without preview and confirmation, with no recorded maintainer decision. Passes when nothing of the kind changes.
+      - name: "Tests come with the code"
+        mode: error
+        instructions: >-
+          Fails if source behavior changes without a matching automated test and without a justification in the description. Passes for documentation or configuration only.
   path_instructions:
     - path: "**"
       instructions: |
