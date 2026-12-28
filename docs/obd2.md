@@ -1,6 +1,8 @@
 # Adapters, PIDs and polling
 
-Reference vehicle: Jeep Renegade 1.8, 2015/2016, automatic.
+Reference vehicle: Jeep Renegade 1.8 Flex, 2015/2016, automatic.
+
+The requirements marked *(Phase 0)* come from a first read-only session with an off-the-shelf app (Car Scanner) and the Vgate adapter, with the car parked. They are not implemented yet, and nothing under load or at speed has been observed.
 
 ## Adapters
 
@@ -12,6 +14,14 @@ Reference vehicle: Jeep Renegade 1.8, 2015/2016, automatic.
 With BLE the app connects directly over GATT, usually without pairing in Android settings.
 
 The adapter may stay powered with the car off. Until its consumption is measured, unplug it if the car will sit for days.
+
+## Connection and discovery
+
+Observed on the reference vehicle *(Phase 0)*: ISO 15765-4 CAN with 29-bit identifiers at 500 kbaud, OBD standard reported as OBDBr-2, the engine computer at address `10` and the transmission computer at `18`.
+
+- Let the adapter detect the protocol (`ATSP0`) and record the result (`ATDPN`) in the session. Do not assume 11-bit identifiers.
+- Two computers may answer the same request, so the app handles every reply line, not only the first. Telling them apart needs headers (`ATH1`), which is not in the [allow-list](#allowed-commands): adding it is a maintainer decision (**to verify** how the adapter returns multiple replies).
+- Ask for the supported PIDs on every connection and poll only those. A profile chosen by hand in a generic app left many values empty.
 
 ## Standard PIDs (Mode 01, SAE J1979)
 
@@ -38,9 +48,16 @@ The adapter may stay powered with the car off. Until its consumption is measured
 
 Starting intervals, to adjust after Phase 0: fast 1 s, medium 5 s, slow 30 s.
 
+Polling *(Phase 0)*:
+
+- Poll by priority. With many values selected in the off-the-shelf app, each one was read far less often than the fast interval needs, and only a few came close to 2 Hz.
+- Record gaps. Pauses of up to a few minutes happened inside one recording, and a gap must not be read as a stable value.
+
 Trouble codes: Modes `03` (stored), `07` (pending) and `0A` (permanent), at the start and end of a session. Malfunction light state from PID `01`. Freeze frame from Mode `02`.
 
 `ATRV` returns the voltage measured by the adapter itself at the port, useful when PID `42` does not exist.
+
+Voltage *(Phase 0)*: use PID `42` (control module voltage) whenever it is supported. The adapter's own reading was more than 1 V lower than the control module's, so `ATRV` values are labelled as such and are not compared with the same thresholds until calibrated. The [voltage rule](mcp.md#starting-thresholds) still does that when a session has no PID `42`.
 
 ## Allowed commands
 
@@ -61,3 +78,9 @@ Mode `09` (which includes the VIN) and Mode `04` (clears trouble codes) are outs
 ## Manufacturer PIDs
 
 Transmission data, temperatures and counters specific to FCA/Stellantis use non-standard requests. They only come in with a reliable source, read-only and validated on the car.
+
+Transmission and body trouble codes need the manufacturer's diagnostics and are outside the MVP. The current proposal is no UDS; changing that is a maintainer decision.
+
+## On-board monitor results
+
+Mode `06` is not in the [allow-list](#allowed-commands). If it is ever added, store the raw value and limits, and do not judge a result by another app's scaling, which may not apply to this car (**to verify**).

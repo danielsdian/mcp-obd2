@@ -66,3 +66,17 @@ A generic starting point, **to calibrate** with data from the car itself. Not th
 | New pending trouble code | preventive | any code |
 
 A gap of more than 90 s between samples breaks a streak. Some cars vary the charging voltage on purpose, so that threshold can raise false positives.
+
+### Engine state (planned)
+
+Fuel trims and temperatures mean different things depending on what the engine is doing, so insights separate the samples by state before judging them *(Phase 0)*:
+
+| State | Derived from | Use |
+| :---- | :---- | :---- |
+| Off | Engine speed is zero | Trims and temperature do not represent operation and are ignored |
+| Idle | Engine running, vehicle speed zero | Judged apart from driving |
+| Driving | Engine running, vehicle speed above zero | Judged apart from idle |
+
+- Fuel trim is judged as short term plus long term, per state. A value seen only at idle is reported as such.
+- An insight states the state and how long it was observed, and says when a state is missing from the data.
+- The current rule looks only at the long term trim and does not separate states yet.

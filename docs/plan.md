@@ -4,12 +4,12 @@
 
 With an off-the-shelf app (Car Scanner) and the Vgate adapter:
 
-- [ ] Connect and record a short trip, with someone else driving or without touching the phone on the way.
-- [ ] Note the detected protocol.
+- [ ] Connect and record a short trip, with someone else driving or without touching the phone on the way. So far only a parked session.
+- [x] Note the detected protocol ([connection](obd2.md#connection-and-discovery)).
 - [ ] Note the supported PIDs.
-- [ ] Measure the real read rate.
-- [ ] Read trouble codes (without clearing them).
-- [ ] Export the CSV and keep it **outside** the repository.
+- [ ] Measure the real read rate on a trip.
+- [x] Read trouble codes (without clearing them).
+- [x] Export the CSV and keep it **outside** the repository ([format](data-format.md#csv-import-planned)).
 
 Result: the list of PIDs and the rate that define the MVP polling.
 
