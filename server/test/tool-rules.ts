@@ -26,9 +26,12 @@ const NAMED = new Set([
 
 const words = (name: string) =>
   name
+    // A plural acronym is one word: `targetURLs` reads as `targetUrls`.
+    .replace(/[A-Z]{2,}s(?![a-z])/g, (run) => run.charAt(0) + run.slice(1).toLowerCase())
     .replace(/([a-z0-9])([A-Z])|([A-Z])([A-Z][a-z])/g, "$1$3 $2$4")
     .toLowerCase()
-    .split(/[^a-z0-9]+/);
+    // Digits separate words too, so that `url2` is still a URL.
+    .split(/[^a-z]+/);
 
 /** Problems of one named parameter; `name` carries the parents, as in `filter.url`. */
 function namedProblems(name: string, field: string, definition: { description?: string }): string[] {

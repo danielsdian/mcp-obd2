@@ -43,6 +43,11 @@ describe("tool definitions", () => {
     expect(toolProblems({ ...good, inputSchema: { type: "object", $defs } })).toEqual([]);
   });
 
+  it.each(["URLs", "SQLs", "targetURLs", "URLsToFetch", "url2"])("reports a target in the name %s", (name) => {
+    const inputSchema: Tool["inputSchema"] = { type: "object", properties: { [name]: { description: "A." } } };
+    expect(toolProblems({ ...good, inputSchema })).toContain(`parameter ${name} lets the model choose a target`);
+  });
+
   it.each<[string, Partial<Tool>]>([
     ["name is not snake_case verb_object", { name: "Trips" }],
     ["description is missing or too short", { description: "Trips." }],
