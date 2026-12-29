@@ -38,6 +38,11 @@ describe("tool definitions", () => {
     expect(toolProblems({ ...good, inputSchema: { type: "object", properties: { since } } })).toEqual([]);
   });
 
+  it("does not read a definition named like a keyword as one", () => {
+    const $defs = { properties: { type: "string", description: "Text." } };
+    expect(toolProblems({ ...good, inputSchema: { type: "object", $defs } })).toEqual([]);
+  });
+
   it.each<[string, Partial<Tool>]>([
     ["name is not snake_case verb_object", { name: "Trips" }],
     ["description is missing or too short", { description: "Trips." }],
@@ -77,6 +82,10 @@ describe("tool definitions", () => {
     [
       "parameter sql lets the model choose a target",
       { inputSchema: { type: "object", $defs: { query: { properties: { sql: { description: "Query." } } } } } },
+    ],
+    [
+      "parameter url lets the model choose a target",
+      { inputSchema: { type: "object", $defs: { default: { properties: { url: { description: "A." } } } } } },
     ],
     [
       "parameter byDay.note has no description",

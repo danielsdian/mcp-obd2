@@ -14,6 +14,15 @@ export const MAX_PARAMETER_DESCRIPTION = 300;
 const TARGET = /^(url|uri|path|sql|table|command|endpoint)s?$/;
 /** Keywords that hold data rather than schemas. */
 const DATA = new Set(["default", "examples", "const", "enum"]);
+/** Keywords whose keys are names the author chose, such as a definition called `default`, never keywords. */
+const NAMED = new Set([
+  "$defs",
+  "definitions",
+  "patternProperties",
+  "dependentSchemas",
+  "dependentRequired",
+  "dependencies",
+]);
 
 const words = (name: string) =>
   name
@@ -39,6 +48,7 @@ function parameterProblems(node: unknown, prefix = ""): string[] {
   if (typeof node !== "object" || node === null) return [];
   return Object.entries(node).flatMap(([keyword, value]) => {
     if (DATA.has(keyword)) return [];
+    if (NAMED.has(keyword)) return Object.values(value as object).flatMap((entry) => parameterProblems(entry, prefix));
     if (keyword !== "properties") return parameterProblems(value, prefix);
     return Object.entries(value as Record<string, { description?: string }>).flatMap(([field, definition]) => [
       ...namedProblems(`${prefix}${field}`, field, definition),

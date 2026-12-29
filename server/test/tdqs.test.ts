@@ -55,7 +55,10 @@ describe("tdqs report", () => {
   it("lists the lowest tool first and only the comments below 5", async () => {
     const { out } = await run();
     expect(out).toContain("Server: A 4.5 (2 tools)");
-    expect(out.indexOf("`get_trip` | B")).toBeLessThan(out.indexOf("`list_trips` | A"));
+    const [lowest, highest] = ["| `get_trip` | B |", "| `list_trips` | A |"] as const;
+    expect(out).toContain(lowest);
+    expect(out).toContain(highest);
+    expect(out.indexOf(lowest)).toBeLessThan(out.indexOf(highest));
     expect(out).toContain("**Coherence:** Clear set.");
     expect(out).toContain("`get_trip` **usage 3:** When?");
     expect(out).not.toContain("Good.");
