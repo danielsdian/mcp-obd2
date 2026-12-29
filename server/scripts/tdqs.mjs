@@ -62,8 +62,21 @@ try {
   const overall = score.serverScore;
   report(`## TDQS\n\nServer: ${overall?.overallTier ?? "-"} ${overall?.overallScore ?? "-"} (${tools.length} tools)\n`);
   report("| Tool | Tier | Score |\n| :---- | :---- | :---- |");
-  for (const tool of [...(score.tools ?? [])].sort((x, y) => x.tdqs - y.tdqs)) {
-    report(`| \`${tool.name}\` | ${tool.tier} | ${tool.tdqs} |`);
+  const worstFirst = [...(score.tools ?? [])].sort((x, y) => x.tdqs - y.tdqs);
+  for (const tool of worstFirst) report(`| \`${tool.name}\` | ${tool.tier} | ${tool.tdqs} |`);
+
+  // What to fix: the server coherence comment and every dimension comment below 5.
+  const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
+  report(`\n### Comments\n\n- **Coherence:** ${line(overall?.coherenceSummary)}`);
+  for (const risk of overall?.shadowingRisks ?? []) {
+    report(`- **Shadowing:** \`${risk.tool}\` and \`${risk.cheaperSibling}\`: ${line(risk.justification)}`);
+  }
+  for (const tool of worstFirst) {
+    for (const [dimension, comment] of Object.entries(tool.justifications ?? {})) {
+      if (comment?.score < 5) {
+        report(`- \`${tool.name}\` **${dimension} ${comment.score}:** ${line(comment.justification)}`);
+      }
+    }
   }
 } catch (error) {
   // The daily quota is shared with other repositories and is not a defect.
