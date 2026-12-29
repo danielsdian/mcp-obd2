@@ -9,10 +9,19 @@ How the MCP tool definitions are written, tested and scored. The guidance was le
 | When | What | Blocks? |
 | :---- | :---- | :---- |
 | Every pull request and release build | `server/test/tool-definitions.test.ts`: the minimum each tool must meet | Yes |
-| Each release, changes to `server/src/` on `main`, on demand | [`tdqs.yml`](../.github/workflows/tdqs.yml): `tdqs lint` and the score on [tdqs.dev](https://tdqs.dev) | No |
+| Each release, on demand, and changes on `main` to `server/src/` (except `version.ts`), the scorer or the server dependencies | [`tdqs.yml`](../.github/workflows/tdqs.yml): `tdqs lint` and the score on [tdqs.dev](https://tdqs.dev), once there are tools | No |
 | After Glama publishes a release | The manual review below | No |
 
-The hosted score needs the `TDQS_API_KEY` repository secret and is skipped without it. The daily quota is shared by all repositories of the account. To run it locally: `cd server && TDQS_API_KEY=... npm run tdqs` (never pass the key on the command line). Scores from tdqs.dev and from Glama differ: do not compare them.
+`tdqs lint` needs no key. The hosted score needs the `TDQS_API_KEY` repository secret and is skipped without it. The daily quota is shared by all repositories of the account. Scores from tdqs.dev and from Glama differ: do not compare them.
+
+To run both locally without the key reaching the shell history, type it at the prompt of `read`, never in a command:
+
+```bash
+cd server
+read -rs TDQS_API_KEY && export TDQS_API_KEY
+npm run tdqs
+unset TDQS_API_KEY
+```
 
 ## Writing a tool definition
 

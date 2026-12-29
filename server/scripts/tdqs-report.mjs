@@ -10,6 +10,14 @@ const line = (text) =>
     .replace(/\s+/g, " ")
     .trim();
 
+/** The findings of `tdqs lint`, which needs no key. */
+function lintLines(lint) {
+  const findings = (lint.findings ?? []).map(
+    (finding) => `- \`${finding.tool ?? "server"}\` **${finding.severity} ${finding.rule}:** ${line(finding.message)}`,
+  );
+  return ["## TDQS lint\n", ...(findings.length ? findings : ["No findings."]), ""];
+}
+
 /** The score as Markdown: the table, lowest first, then what to fix. */
 function scoreLines(score, count) {
   const overall = score.serverScore;
@@ -40,12 +48,13 @@ export async function evaluate({ tools, apiKey, site, cli, report, log = console
     report("TDQS: the server lists no tools yet, so there is nothing to score.");
     return;
   }
-  if (!apiKey) {
-    report("TDQS: skipped, TDQS_API_KEY is not set.");
-    return;
-  }
   try {
-    await cli("lint", ["--fail-on", "never"], {});
+    const lint = await cli("lint", ["--fail-on", "never"], {});
+    for (const text of lintLines(lint)) report(text);
+    if (!apiKey) {
+      report("TDQS: score skipped, TDQS_API_KEY is not set.");
+      return;
+    }
     const score = await cli("score", ["--hosted", site], { TDQS_API_KEY: apiKey });
     for (const text of scoreLines(score, tools.length)) report(text);
   } catch (error) {
@@ -58,6 +67,8 @@ export async function evaluate({ tools, apiKey, site, cli, report, log = console
     // that calls a reusable workflow cannot use continue-on-error.
     log("::warning::TDQS evaluation failed");
     report("TDQS: the evaluation failed; see the job log.");
-    logError(String(error.stderr || error.message).replaceAll(apiKey, "***"));
+    const detail = String(error.stderr || error.message);
+    // An empty search string would match everywhere.
+    logError(apiKey ? detail.replaceAll(apiKey, "***") : detail);
   }
 }

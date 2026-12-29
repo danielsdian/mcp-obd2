@@ -6,7 +6,11 @@ import { evaluate } from "../scripts/tdqs-report.mjs";
 
 const KEY = "test-key-not-real";
 
-async function run(options: { tools?: unknown[]; apiKey?: string; fail?: object } = {}) {
+const LINT = {
+  findings: [{ tool: "get_trip", severity: "warning", rule: "no-output-schema", message: "No\n  output schema." }],
+};
+
+async function run(options: { tools?: unknown[]; apiKey?: string; fail?: object; failing?: string } = {}) {
   const calls: [string, string[], Record<string, string>][] = [];
   const out: string[] = [];
   const log: string[] = [];
@@ -24,8 +28,8 @@ async function run(options: { tools?: unknown[]; apiKey?: string; fail?: object 
     site: "https://tdqs.invalid",
     cli: async (command: string, extra: string[], env: Record<string, string>) => {
       calls.push([command, extra, env]);
-      if (options.fail && command === "score") throw options.fail;
-      return score;
+      if (options.fail && command === (options.failing ?? "score")) throw options.fail;
+      return command === "lint" ? LINT : score;
     },
     report: (text: string) => out.push(text),
     log: (text: string) => log.push(text),
@@ -35,13 +39,17 @@ async function run(options: { tools?: unknown[]; apiKey?: string; fail?: object 
 }
 
 describe("tdqs report", () => {
-  it.each([
-    ["there are no tools", { tools: [] }, "no tools yet"],
-    ["the key is not set", { apiKey: "" }, "TDQS_API_KEY is not set"],
-  ])("skips when %s", async (_name, options, message) => {
-    const { calls, out } = await run(options);
+  it("skips when there are no tools", async () => {
+    const { calls, out } = await run({ tools: [] });
     expect(calls).toEqual([]);
-    expect(out).toContain(message);
+    expect(out).toContain("no tools yet");
+  });
+
+  it("still lints when the key is not set, and skips only the score", async () => {
+    const { calls, out } = await run({ apiKey: "" });
+    expect(calls).toEqual([["lint", ["--fail-on", "never"], {}]]);
+    expect(out).toContain("`get_trip` **warning no-output-schema:** No output schema.");
+    expect(out).toContain("score skipped, TDQS_API_KEY is not set");
   });
 
   it("gives the key to the hosted score only", async () => {
@@ -54,6 +62,7 @@ describe("tdqs report", () => {
 
   it("lists the lowest tool first and only the comments below 5", async () => {
     const { out } = await run();
+    expect(out).toContain("`get_trip` **warning no-output-schema:** No output schema.");
     expect(out).toContain("Server: A 4.5 (2 tools)");
     const [lowest, highest] = ["| `get_trip` | B |", "| `list_trips` | A |"] as const;
     expect(out).toContain(lowest);
@@ -75,5 +84,10 @@ describe("tdqs report", () => {
     expect(out).toContain("the evaluation failed");
     expect(log).toEqual(["::warning::TDQS evaluation failed"]);
     expect(errors).toEqual(["refused ***"]);
+  });
+
+  it("logs a failure as it is when there is no key to redact", async () => {
+    const { errors } = await run({ apiKey: "", failing: "lint", fail: { stderr: "lint broke" } });
+    expect(errors).toEqual(["lint broke"]);
   });
 });

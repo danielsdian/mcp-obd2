@@ -15,6 +15,9 @@ on:
     paths:
       - "server/src/**"
       - "!server/src/version.ts"
+      # A dependency can change the served definitions or the scorer itself.
+      - "server/package.json"
+      - "server/package-lock.json"
       - "server/scripts/tdqs.mjs"
       - "server/scripts/tdqs-report.mjs"
       - ".github/workflows/tdqs.yml"
@@ -30,6 +33,9 @@ concurrency:
 jobs:
   score:
     name: score tool definitions
+    # A release commit bumps the package files, and release.yml already scores that release. In a
+    # called workflow github.workflow is the caller's name, so only direct pushes are skipped.
+    if: "github.workflow != 'TDQS' || !startsWith(github.event.head_commit.message, 'chore: release ')"
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:

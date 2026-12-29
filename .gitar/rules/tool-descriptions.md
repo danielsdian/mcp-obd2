@@ -13,6 +13,6 @@ type: check
 - Every claim matches the code. Nothing is invented (authentication, rate limits, errors).
 - Every parameter is described, with how its value is interpreted, and the schema bounds it.
 - There is an output schema, and `readOnlyHint` and `destructiveHint` tell the truth.
-- A change of name, mode or parameter updates `docs/INTERFACES.md` (`npm run interfaces`).
+- A change of name or mode updates `docs/INTERFACES.md` (`npm run interfaces`).
 
 Source: `docs/tdqs.md` and `server/AGENTS.md`.
