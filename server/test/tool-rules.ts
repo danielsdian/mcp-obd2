@@ -51,6 +51,10 @@ function parameterProblems(node: unknown, prefix = ""): string[] {
   if (typeof node !== "object" || node === null) return [];
   return Object.entries(node).flatMap(([keyword, value]) => {
     if (DATA.has(keyword)) return [];
+    // `true` or `{}` lets the model send a parameter of any name, a target included.
+    if (keyword === "additionalProperties" && (value === true || JSON.stringify(value) === "{}")) {
+      return [`${prefix ? `parameter ${prefix.slice(0, -1)}` : "the input"} accepts any key`];
+    }
     if (NAMED.has(keyword)) return Object.values(value as object).flatMap((entry) => parameterProblems(entry, prefix));
     if (keyword !== "properties") return parameterProblems(value, prefix);
     return Object.entries(value as Record<string, { description?: string }>).flatMap(([field, definition]) => [

@@ -38,7 +38,7 @@ Scorecard runs after merge and weekly, and publishes its score. CodeQL runs from
 
 The [OpenSSF Best Practices entry](https://www.bestpractices.dev/projects/18806) is a self-assessment, updated by hand when an answer changes.
 
-`tdqs.yml` scores the tool definitions on tdqs.dev on each release, when they change on `main` and on demand; see [tool definition quality](tdqs.md).
+`tdqs.yml` scores the tool definitions on tdqs.dev on each release, on demand from `main`, and when `server/src/`, the scorer or the server dependencies change on `main`; see [tool definition quality](tdqs.md).
 
 `trivy.yml` scans the container image built from `main` weekly and when the Dockerfile, the server lockfile or the workflow changes; findings go to the Security tab.
 

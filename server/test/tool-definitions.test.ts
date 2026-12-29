@@ -118,6 +118,16 @@ describe("tool definitions", () => {
         },
       },
     ],
+    ["the input accepts any key", { inputSchema: { type: "object", additionalProperties: true } }],
+    [
+      "parameter filter accepts any key",
+      {
+        inputSchema: {
+          type: "object",
+          properties: { filter: { type: "object", description: "Filter.", additionalProperties: {} } },
+        },
+      },
+    ],
     ["no output schema", { outputSchema: undefined }],
     ["readOnlyHint and destructiveHint must be set", { annotations: {} }],
     ["a read tool cannot be destructive", { annotations: { readOnlyHint: true, destructiveHint: true } }],
