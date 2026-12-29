@@ -37,7 +37,7 @@ cd ../android && gradle check
 
 ## Review and merge
 
-`main` requires a pull request with a branch up to date with `main`, the CI checks (DCO included), CodeQL results, the SonarQube Cloud quality gate, signed commits and a linear history (squash or rebase). How it gets merged depends on the author:
+`main` requires a pull request with a branch up to date with `main`, the CI checks (DCO included), CodeQL results, the SonarQube Cloud quality gate, Codacy static analysis, signed commits and a linear history (squash or rebase). How it gets merged depends on the author:
 
 - **External contributors:** the maintainer reviews and merges, keeping the `Signed-off-by` lines in the squash message.
 - **Maintainer's account, agents included:** [`auto-merge.yml`](.github/workflows/auto-merge.yml) merges (squash) once the required checks pass. Drafts are left alone until marked as ready.
