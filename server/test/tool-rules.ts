@@ -24,6 +24,20 @@ const NAMED = new Set([
   "dependencies",
 ]);
 
+/** Keywords that describe a schema without constraining it. */
+const ANNOTATIONS = new Set(["description", "title", "$comment", "examples", "default"]);
+
+/** An `additionalProperties` value that lets anything through under any key, such as `true` or `{}`. */
+const unconstrained = (schema: unknown) =>
+  schema === true ||
+  (typeof schema === "object" && schema !== null && Object.keys(schema).every((key) => ANNOTATIONS.has(key)));
+
+/** An object schema that leaves `additionalProperties` out, which JSON Schema reads as open. */
+function leftOpen(schema: Record<string, unknown>): boolean {
+  const object = [schema.type].flat().includes("object") || schema.properties !== undefined;
+  return object && schema.additionalProperties === undefined && schema.unevaluatedProperties !== false;
+}
+
 const words = (name: string) =>
   name
     // A plural acronym is one word: `targetURLs` reads as `targetUrls`.
@@ -49,12 +63,11 @@ function namedProblems(name: string, field: string, definition: { description?: 
  */
 function parameterProblems(node: unknown, prefix = ""): string[] {
   if (typeof node !== "object" || node === null) return [];
-  return Object.entries(node).flatMap(([keyword, value]) => {
+  // An open object lets the model send a parameter of any name, a target included.
+  const open = `${prefix ? `parameter ${prefix.slice(0, -1)}` : "the input"} accepts any key`;
+  const nested = Object.entries(node).flatMap(([keyword, value]) => {
     if (DATA.has(keyword)) return [];
-    // `true` or `{}` lets the model send a parameter of any name, a target included.
-    if (keyword === "additionalProperties" && (value === true || JSON.stringify(value) === "{}")) {
-      return [`${prefix ? `parameter ${prefix.slice(0, -1)}` : "the input"} accepts any key`];
-    }
+    if (keyword === "additionalProperties" && unconstrained(value)) return [open];
     if (NAMED.has(keyword)) return Object.values(value as object).flatMap((entry) => parameterProblems(entry, prefix));
     if (keyword !== "properties") return parameterProblems(value, prefix);
     return Object.entries(value as Record<string, { description?: string }>).flatMap(([field, definition]) => [
@@ -62,6 +75,7 @@ function parameterProblems(node: unknown, prefix = ""): string[] {
       ...parameterProblems(definition, `${prefix}${field}.`),
     ]);
   });
+  return leftOpen(node as Record<string, unknown>) ? [open, ...nested] : nested;
 }
 
 /** What is wrong with one tool definition, as a client sees it. An empty list means it passes. */

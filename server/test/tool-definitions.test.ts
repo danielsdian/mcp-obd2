@@ -18,7 +18,11 @@ async function listTools(): Promise<Tool[]> {
 const good: Tool = {
   name: "list_trips",
   description: "Lists the recorded trips of a period, newest first, with duration and trouble code count.",
-  inputSchema: { type: "object", properties: { since: { type: "string", description: "First day, YYYY-MM-DD." } } },
+  inputSchema: {
+    type: "object",
+    properties: { since: { type: "string", description: "First day, YYYY-MM-DD." } },
+    additionalProperties: false,
+  },
   outputSchema: { type: "object" },
   annotations: { readOnlyHint: true, destructiveHint: false },
 };
@@ -35,12 +39,14 @@ describe("tool definitions", () => {
 
   it("does not read parameters from data such as a default", () => {
     const since = { description: "First day.", default: { properties: { url: {} } } };
-    expect(toolProblems({ ...good, inputSchema: { type: "object", properties: { since } } })).toEqual([]);
+    const inputSchema: Tool["inputSchema"] = { type: "object", properties: { since }, additionalProperties: false };
+    expect(toolProblems({ ...good, inputSchema })).toEqual([]);
   });
 
   it("does not read a definition named like a keyword as one", () => {
     const $defs = { properties: { type: "string", description: "Text." } };
-    expect(toolProblems({ ...good, inputSchema: { type: "object", $defs } })).toEqual([]);
+    const inputSchema: Tool["inputSchema"] = { type: "object", $defs, additionalProperties: false };
+    expect(toolProblems({ ...good, inputSchema })).toEqual([]);
   });
 
   it.each(["URLs", "SQLs", "targetURLs", "URLsToFetch", "url2"])("reports a target in the name %s", (name) => {
@@ -119,6 +125,18 @@ describe("tool definitions", () => {
       },
     ],
     ["the input accepts any key", { inputSchema: { type: "object", additionalProperties: true } }],
+    ["the input accepts any key", { inputSchema: { type: "object" } }],
+    ["the input accepts any key", { inputSchema: { type: "object", additionalProperties: { description: "More." } } }],
+    [
+      "parameter filter accepts any key",
+      {
+        inputSchema: {
+          type: "object",
+          additionalProperties: false,
+          properties: { filter: { type: ["object", "null"], description: "Filter." } },
+        },
+      },
+    ],
     [
       "parameter filter accepts any key",
       {

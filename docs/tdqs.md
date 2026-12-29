@@ -9,7 +9,7 @@ How the MCP tool definitions are written, tested and scored. The guidance was le
 | When | What | Blocks? |
 | :---- | :---- | :---- |
 | Every pull request and release build | `server/test/tool-definitions.test.ts`: the minimum each tool must meet | Yes |
-| Each release, on demand, and changes on `main` to `server/src/` (except `version.ts`), the scorer or the server dependencies | [`tdqs.yml`](../.github/workflows/tdqs.yml): `tdqs lint` and the score on [tdqs.dev](https://tdqs.dev), once there are tools | No |
+| Each release, on demand from `main`, and changes on `main` to `server/src/` (except `version.ts`), the scorer or the server dependencies | [`tdqs.yml`](../.github/workflows/tdqs.yml): `tdqs lint` and the score on [tdqs.dev](https://tdqs.dev), once there are tools | No |
 | After Glama publishes a release | The manual review below | No |
 
 `tdqs lint` needs no key. The hosted score needs the `TDQS_API_KEY` repository secret and is skipped without it. The daily quota is shared by all repositories of the account. Scores from tdqs.dev and from Glama differ: do not compare them.
@@ -34,6 +34,7 @@ Order that serves every dimension:
 3. How each parameter value is interpreted, beyond what the schema already says.
 4. When to use another tool, naming it, and when not to use this one.
 
+- Close every input object (`z.strictObject`): the definition test rejects one that accepts any key.
 - Full sentences, one subject per paragraph. Chains of `;`, telegraphic fragments, nested parentheses and jargon cost Conciseness.
 - A paragraph does not start with a lowercase parameter name.
 - Do not break a sentence across lines in the served text; check the description as the client receives it.
