@@ -33,6 +33,11 @@ describe("tool definitions", () => {
     expect(toolProblems(good)).toEqual([]);
   });
 
+  it("does not read parameters from data such as a default", () => {
+    const since = { description: "First day.", default: { properties: { url: {} } } };
+    expect(toolProblems({ ...good, inputSchema: { type: "object", properties: { since } } })).toEqual([]);
+  });
+
   it.each<[string, Partial<Tool>]>([
     ["name is not snake_case verb_object", { name: "Trips" }],
     ["description is missing or too short", { description: "Trips." }],
@@ -79,6 +84,23 @@ describe("tool definitions", () => {
         inputSchema: {
           type: "object",
           properties: { byDay: { description: "Per day.", additionalProperties: { properties: { note: {} } } } },
+        },
+      },
+    ],
+    [
+      "parameter table_name lets the model choose a target",
+      { inputSchema: { type: "object", properties: { table_name: { description: "Table to read." } } } },
+    ],
+    [
+      "parameter baseURL lets the model choose a target",
+      { inputSchema: { type: "object", properties: { baseURL: { description: "Base address." } } } },
+    ],
+    [
+      "parameter point.url has no description",
+      {
+        inputSchema: {
+          type: "object",
+          properties: { point: { description: "Point.", prefixItems: [{ properties: { url: {} } }] } },
         },
       },
     ],

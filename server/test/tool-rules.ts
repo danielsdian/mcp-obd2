@@ -10,40 +10,41 @@ import type { Tool } from "@modelcontextprotocol/client";
 export const MAX_DESCRIPTION = 2_000;
 export const MAX_PARAMETER_DESCRIPTION = 300;
 
-interface Schema {
-  description?: string;
-  properties?: Record<string, Schema>;
-  items?: Schema | Schema[];
-  anyOf?: Schema[];
-  oneOf?: Schema[];
-  allOf?: Schema[];
-  additionalProperties?: Schema | boolean;
-  patternProperties?: Record<string, Schema>;
-  $defs?: Record<string, Schema>;
+/** A parameter is a target when one of the words of its name is one of these: `base_url`, `tableName`. */
+const TARGET = /^(url|uri|path|sql|table|command|endpoint)s?$/;
+/** Keywords that hold data rather than schemas. */
+const DATA = new Set(["default", "examples", "const", "enum"]);
+
+const words = (name: string) =>
+  name
+    .replace(/([a-z0-9])([A-Z])|([A-Z])([A-Z][a-z])/g, "$1$3 $2$4")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/);
+
+/** Problems of one named parameter; `name` carries the parents, as in `filter.url`. */
+function namedProblems(name: string, field: string, definition: { description?: string }): string[] {
+  const problems: string[] = [];
+  const size = definition.description?.trim().length ?? 0;
+  if (size === 0) problems.push(`parameter ${name} has no description`);
+  if (size > MAX_PARAMETER_DESCRIPTION) problems.push(`parameter ${name} description is too long`);
+  if (words(field).some((word) => TARGET.test(word))) problems.push(`parameter ${name} lets the model choose a target`);
+  return problems;
 }
 
-/** Problems of every named parameter, at any depth; nested ones are reported as `parent.child`. */
-function parameterProblems(schema: Schema, prefix = ""): string[] {
-  const problems: string[] = [];
-  for (const [field, definition] of Object.entries(schema.properties ?? {})) {
-    const name = `${prefix}${field}`;
-    const size = definition.description?.trim().length ?? 0;
-    if (size === 0) problems.push(`parameter ${name} has no description`);
-    if (size > MAX_PARAMETER_DESCRIPTION) problems.push(`parameter ${name} description is too long`);
-    if (/^(url|uri|path|sql|table|command|endpoint)$/i.test(field)) {
-      problems.push(`parameter ${name} lets the model choose a target`);
-    }
-    problems.push(...parameterProblems(definition, `${name}.`));
-  }
-  const { items = [], anyOf = [], oneOf = [], allOf = [], additionalProperties, patternProperties, $defs } = schema;
-  const inner = [
-    ...[items, anyOf, oneOf, allOf].flat(),
-    ...(typeof additionalProperties === "object" ? [additionalProperties] : []),
-    ...Object.values(patternProperties ?? {}),
-    ...Object.values($defs ?? {}),
-  ];
-  for (const child of inner) problems.push(...parameterProblems(child, prefix));
-  return problems;
+/**
+ * Problems of every named parameter, wherever the schema declares it. The walk follows every keyword,
+ * so that none that can hold a schema is left out.
+ */
+function parameterProblems(node: unknown, prefix = ""): string[] {
+  if (typeof node !== "object" || node === null) return [];
+  return Object.entries(node).flatMap(([keyword, value]) => {
+    if (DATA.has(keyword)) return [];
+    if (keyword !== "properties") return parameterProblems(value, prefix);
+    return Object.entries(value as Record<string, { description?: string }>).flatMap(([field, definition]) => [
+      ...namedProblems(`${prefix}${field}`, field, definition),
+      ...parameterProblems(definition, `${prefix}${field}.`),
+    ]);
+  });
 }
 
 /** What is wrong with one tool definition, as a client sees it. An empty list means it passes. */
@@ -55,9 +56,8 @@ export function toolProblems(tool: Tool): string[] {
   if (length <= 20) problems.push("description is missing or too short");
   if (length > MAX_DESCRIPTION) problems.push("description is over the ceiling");
 
-  const input = tool.inputSchema as Schema;
-  const properties = input.properties ?? {};
-  problems.push(...parameterProblems(input));
+  const properties = tool.inputSchema.properties ?? {};
+  problems.push(...parameterProblems(tool.inputSchema));
 
   if (!tool.outputSchema) problems.push("no output schema");
 

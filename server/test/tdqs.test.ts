@@ -7,7 +7,7 @@ import { evaluate } from "../scripts/tdqs-report.mjs";
 const KEY = "test-key-not-real";
 
 async function run(options: { tools?: unknown[]; apiKey?: string; fail?: object } = {}) {
-  const calls: [string, Record<string, string>][] = [];
+  const calls: [string, string[], Record<string, string>][] = [];
   const out: string[] = [];
   const log: string[] = [];
   const errors: string[] = [];
@@ -22,8 +22,8 @@ async function run(options: { tools?: unknown[]; apiKey?: string; fail?: object 
     tools: options.tools ?? [{}, {}],
     apiKey: "apiKey" in options ? options.apiKey : KEY,
     site: "https://tdqs.invalid",
-    cli: async (command: string, _extra: string[], env: Record<string, string>) => {
-      calls.push([command, env]);
+    cli: async (command: string, extra: string[], env: Record<string, string>) => {
+      calls.push([command, extra, env]);
       if (options.fail && command === "score") throw options.fail;
       return score;
     },
@@ -47,8 +47,8 @@ describe("tdqs report", () => {
   it("gives the key to the hosted score only", async () => {
     const { calls } = await run();
     expect(calls).toEqual([
-      ["lint", {}],
-      ["score", { TDQS_API_KEY: KEY }],
+      ["lint", ["--fail-on", "never"], {}],
+      ["score", ["--hosted", "https://tdqs.invalid"], { TDQS_API_KEY: KEY }],
     ]);
   });
 
