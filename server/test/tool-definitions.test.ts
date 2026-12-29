@@ -4,7 +4,7 @@
 import { Client, InMemoryTransport, type Tool } from "@modelcontextprotocol/client";
 import { describe, expect, it } from "vitest";
 import { createServer } from "../src/server.js";
-import { MAX_DESCRIPTION, toolProblems } from "./tool-rules.js";
+import { MAX_DESCRIPTION, MAX_PARAMETER_DESCRIPTION, toolProblems } from "./tool-rules.js";
 
 async function listTools(): Promise<Tool[]> {
   const client = new Client({ name: "definitions", version: "0" });
@@ -38,6 +38,15 @@ describe("tool definitions", () => {
     ["description is missing or too short", { description: "Trips." }],
     ["description is over the ceiling", { description: "x".repeat(MAX_DESCRIPTION + 1) }],
     ["parameter since has no description", { inputSchema: { type: "object", properties: { since: {} } } }],
+    [
+      "parameter since description is too long",
+      {
+        inputSchema: {
+          type: "object",
+          properties: { since: { description: "x".repeat(MAX_PARAMETER_DESCRIPTION + 1) } },
+        },
+      },
+    ],
     [
       "parameter sql lets the model choose a target",
       { inputSchema: { type: "object", properties: { sql: { description: "Query." } } } },

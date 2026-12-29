@@ -66,7 +66,10 @@ try {
   for (const tool of worstFirst) report(`| \`${tool.name}\` | ${tool.tier} | ${tool.tdqs} |`);
 
   // What to fix: the server coherence comment and every dimension comment below 5.
-  const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
+  const line = (text) =>
+    String(text ?? "")
+      .replace(/\s+/g, " ")
+      .trim();
   report(`\n### Comments\n\n- **Coherence:** ${line(overall?.coherenceSummary)}`);
   for (const risk of overall?.shadowingRisks ?? []) {
     report(`- **Shadowing:** \`${risk.tool}\` and \`${risk.cheaperSibling}\`: ${line(risk.justification)}`);
@@ -84,7 +87,9 @@ try {
     report("TDQS: daily quota of tdqs.dev used up; run the workflow again after 00:00 UTC.");
     process.exit(0);
   }
+  // Informative: a warning, so that an unreachable tdqs.dev never marks a release run as failed. A job
+  // that calls a reusable workflow cannot use continue-on-error.
+  console.log("::warning::TDQS evaluation failed");
   report("TDQS: the evaluation failed; see the job log.");
-  console.error(String(error.stderr ?? error.message).replaceAll(process.env.TDQS_API_KEY, "***"));
-  process.exit(1);
+  console.error(String(error.stderr || error.message).replaceAll(process.env.TDQS_API_KEY, "***"));
 }
