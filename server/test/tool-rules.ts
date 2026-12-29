@@ -10,7 +10,32 @@ import type { Tool } from "@modelcontextprotocol/client";
 export const MAX_DESCRIPTION = 2_000;
 export const MAX_PARAMETER_DESCRIPTION = 300;
 
-type Properties = Record<string, { description?: string }>;
+interface Schema {
+  description?: string;
+  properties?: Record<string, Schema>;
+  items?: Schema | Schema[];
+  anyOf?: Schema[];
+  oneOf?: Schema[];
+  allOf?: Schema[];
+}
+
+/** Problems of every named parameter, at any depth; nested ones are reported as `parent.child`. */
+function parameterProblems(schema: Schema, prefix = ""): string[] {
+  const problems: string[] = [];
+  for (const [field, definition] of Object.entries(schema.properties ?? {})) {
+    const name = `${prefix}${field}`;
+    const size = definition.description?.trim().length ?? 0;
+    if (size === 0) problems.push(`parameter ${name} has no description`);
+    if (size > MAX_PARAMETER_DESCRIPTION) problems.push(`parameter ${name} description is too long`);
+    if (/^(url|uri|path|sql|table|command|endpoint)$/i.test(field)) {
+      problems.push(`parameter ${name} lets the model choose a target`);
+    }
+    problems.push(...parameterProblems(definition, `${name}.`));
+  }
+  const inner = [schema.items ?? [], schema.anyOf ?? [], schema.oneOf ?? [], schema.allOf ?? []].flat();
+  for (const child of inner) problems.push(...parameterProblems(child, prefix));
+  return problems;
+}
 
 /** What is wrong with one tool definition, as a client sees it. An empty list means it passes. */
 export function toolProblems(tool: Tool): string[] {
@@ -21,15 +46,9 @@ export function toolProblems(tool: Tool): string[] {
   if (length <= 20) problems.push("description is missing or too short");
   if (length > MAX_DESCRIPTION) problems.push("description is over the ceiling");
 
-  const properties = (tool.inputSchema.properties ?? {}) as Properties;
-  for (const [field, definition] of Object.entries(properties)) {
-    const size = definition.description?.trim().length ?? 0;
-    if (size === 0) problems.push(`parameter ${field} has no description`);
-    if (size > MAX_PARAMETER_DESCRIPTION) problems.push(`parameter ${field} description is too long`);
-    if (/^(url|uri|path|sql|table|command|endpoint)$/i.test(field)) {
-      problems.push(`parameter ${field} lets the model choose a target`);
-    }
-  }
+  const input = tool.inputSchema as Schema;
+  const properties = input.properties ?? {};
+  problems.push(...parameterProblems(input));
 
   if (!tool.outputSchema) problems.push("no output schema");
 

@@ -10,7 +10,7 @@ TypeScript, Node.js 22+.
 | `src/server.ts` | [MCP server](../docs/mcp.md), resources only for now |
 | `src/harden.ts` | Removes the `__proto__` accessor at startup |
 | `db/schema.sql` | Proposed PostgreSQL schema |
-| `scripts/tdqs.mjs` | Scores the tool definitions with [TDQS](../docs/tdqs.md) |
+| `scripts/tdqs.mjs` | Scores the tool definitions with [TDQS](../docs/tdqs.md); `tdqs-report.mjs` holds what it decides and prints |
 | `Dockerfile` | Container image of the server, over stdio |
 
 ```bash

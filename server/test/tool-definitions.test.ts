@@ -51,6 +51,24 @@ describe("tool definitions", () => {
       "parameter sql lets the model choose a target",
       { inputSchema: { type: "object", properties: { sql: { description: "Query." } } } },
     ],
+    [
+      "parameter trips.amount has no description",
+      {
+        inputSchema: {
+          type: "object",
+          properties: { trips: { type: "array", description: "Trips.", items: { properties: { amount: {} } } } },
+        },
+      },
+    ],
+    [
+      "parameter filter.url lets the model choose a target",
+      {
+        inputSchema: {
+          type: "object",
+          properties: { filter: { description: "Filter.", anyOf: [{ properties: { url: { description: "A." } } }] } },
+        },
+      },
+    ],
     ["no output schema", { outputSchema: undefined }],
     ["readOnlyHint and destructiveHint must be set", { annotations: {} }],
     ["a read tool cannot be destructive", { annotations: { readOnlyHint: true, destructiveHint: true } }],
