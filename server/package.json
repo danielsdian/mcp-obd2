@@ -24,6 +24,7 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "interfaces": "npm run build && node scripts/generate-interfaces.mjs",
+    "tdqs": "npm run build && node scripts/tdqs.mjs",
     "check": "npm run typecheck && npm run lint && npm run coverage && npm run build && node scripts/generate-interfaces.mjs --check"
   },
   "dependencies": {
@@ -37,6 +38,7 @@
     "@types/pg": "^8.23.1",
     "@vitest/coverage-v8": "^5.1.2",
     "fast-check": "^5.0.1",
+    "mcp-tdqs": "0.2.0",
     "pg": "^8.23.1",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"

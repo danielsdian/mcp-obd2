@@ -6,6 +6,7 @@
 | Upload contract | `server/test/ingest.test.ts` | The documented example, rejected fields, limits |
 | Property tests | `server/test/properties.test.ts` | Random input with fast-check |
 | MCP contract | `server/test/server.test.ts` | Instructions, resources, no tools |
+| Tool definitions | `server/test/tool-definitions.test.ts` | Name, description, parameters, output schema and annotations of every tool |
 | PID catalog | `server/test/catalog.test.ts` | Catalog, `docs/obd2.md` and test vectors agree |
 | Process hardening | `server/test/harden.test.ts` | The `__proto__` accessor is removed |
 | Repository rules | `server/test/repository.test.ts` | SPDX headers, no secrets or VIN, pinned Actions, links |
@@ -36,6 +37,8 @@
 Scorecard runs after merge and weekly, and publishes its score. CodeQL runs from `codeql.yml` on pull requests, pushes to `main` and weekly, with a manual Gradle build for Kotlin. Kotlin stays at 2.4.x until CodeQL supports a newer version.
 
 The [OpenSSF Best Practices entry](https://www.bestpractices.dev/projects/18806) is a self-assessment, updated by hand when an answer changes.
+
+`tdqs.yml` scores the tool definitions on tdqs.dev on each release, when they change on `main` and on demand; see [tool definition quality](tdqs.md).
 
 `trivy.yml` scans the container image built from `main` weekly and when the Dockerfile, the server lockfile or the workflow changes; findings go to the Security tab.
 

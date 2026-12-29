@@ -59,6 +59,16 @@ jobs:
     with:
       tag: ${{ needs.release-please.outputs.tag }}
 
+  # Scores the tool definitions of the release just published (docs/tdqs.md). Informative: it runs
+  # after publishing, so a low score or an unreachable tdqs.dev never holds a release.
+  tdqs:
+    name: TDQS
+    needs: [release-please, github-release]
+    if: needs.release-please.outputs.created == 'true'
+    uses: ./.github/workflows/tdqs.yml # zizmor: ignore[self-repository] ($/ syntax is not known to actionlint yet)
+    secrets:
+      TDQS_API_KEY: ${{ secrets.TDQS_API_KEY }}
+
   # Builds nothing: attaches exactly what was attested, then publishes the draft.
   github-release:
     name: GitHub release

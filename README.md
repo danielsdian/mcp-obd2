@@ -66,6 +66,7 @@ Step by step, including the database tests: [Installation](docs/installation.md)
 | [OBD-II](docs/obd2.md) | Adapters, PIDs, polling and allowed commands |
 | [Data format](docs/data-format.md) | Upload contract and database |
 | [MCP](docs/mcp.md) | Tools, resources, prompts and thresholds |
+| [Tool definition quality](docs/tdqs.md) | How tool definitions are written and scored (TDQS, Glama) |
 | [Interfaces](docs/INTERFACES.md) | Generated reference of what the server exposes |
 | [Security and privacy](docs/security-and-privacy.md) | Rules for the car, the server and the data |
 | [Assurance case](ASSURANCE_CASE.md) | Threats and how each one is handled |
