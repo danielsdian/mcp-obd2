@@ -2,6 +2,8 @@
 
 The server answers over stdio today. Streamable HTTP with authentication comes with the MVP. Telemetry is read-only; the only planned writes are to the [maintenance and fuel log](#log-tools-planned), after a preview and a confirmation. Nothing writes to the car. Answers are short and paginated. The assistant replies in whatever language the user writes in.
 
+Every tool definition follows [tool definition quality](tdqs.md).
+
 ## Tools (planned)
 
 | Tool | Returns |

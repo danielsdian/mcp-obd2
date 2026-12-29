@@ -1,0 +1,63 @@
+name: TDQS
+
+# Scores the MCP tool definitions on tdqs.dev (server/scripts/tdqs.mjs, docs/tdqs.md). Runs on each
+# release (called by release.yml), when the definitions change on main, and on demand. No
+# pull_request trigger: the key is never within reach of a pull request.
+
+on:
+  workflow_call:
+    secrets:
+      TDQS_API_KEY:
+        required: false
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "server/src/**"
+      - "!server/src/version.ts"
+      # A dependency can change the served definitions or the scorer itself.
+      - "server/package.json"
+      - "server/package-lock.json"
+      - "server/scripts/tdqs.mjs"
+      - "server/scripts/tdqs-report.mjs"
+      - ".github/workflows/tdqs.yml"
+
+permissions:
+  contents: read
+
+# One evaluation at a time, never cancelled halfway: the call has already spent quota. A newer queued
+# run replaces an older queued one: it scores newer definitions, and the score is informative.
+concurrency:
+  group: tdqs
+  cancel-in-progress: false
+
+jobs:
+  score:
+    name: score tool definitions
+    # The key is used on main only. A branch runs its own copy of this file, so this prevents
+    # accidents; keeping the key from a branch takes an environment restricted to main.
+    # A release commit bumps the package files, and release.yml already scores that release. In a
+    # called workflow github.workflow is the caller's name, so only direct pushes are skipped.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.workflow != 'TDQS' || !startsWith(github.event.head_commit.message, 'chore: release '))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # No dependency cache: this also runs as part of a release.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Score on tdqs.dev
+        env:
+          TDQS_API_KEY: ${{ secrets.TDQS_API_KEY }}
+        run: node scripts/tdqs.mjs
