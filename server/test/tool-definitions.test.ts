@@ -69,6 +69,19 @@ describe("tool definitions", () => {
         },
       },
     ],
+    [
+      "parameter sql lets the model choose a target",
+      { inputSchema: { type: "object", $defs: { query: { properties: { sql: { description: "Query." } } } } } },
+    ],
+    [
+      "parameter byDay.note has no description",
+      {
+        inputSchema: {
+          type: "object",
+          properties: { byDay: { description: "Per day.", additionalProperties: { properties: { note: {} } } } },
+        },
+      },
+    ],
     ["no output schema", { outputSchema: undefined }],
     ["readOnlyHint and destructiveHint must be set", { annotations: {} }],
     ["a read tool cannot be destructive", { annotations: { readOnlyHint: true, destructiveHint: true } }],

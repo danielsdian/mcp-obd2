@@ -17,6 +17,9 @@ interface Schema {
   anyOf?: Schema[];
   oneOf?: Schema[];
   allOf?: Schema[];
+  additionalProperties?: Schema | boolean;
+  patternProperties?: Record<string, Schema>;
+  $defs?: Record<string, Schema>;
 }
 
 /** Problems of every named parameter, at any depth; nested ones are reported as `parent.child`. */
@@ -32,7 +35,13 @@ function parameterProblems(schema: Schema, prefix = ""): string[] {
     }
     problems.push(...parameterProblems(definition, `${name}.`));
   }
-  const inner = [schema.items ?? [], schema.anyOf ?? [], schema.oneOf ?? [], schema.allOf ?? []].flat();
+  const { items = [], anyOf = [], oneOf = [], allOf = [], additionalProperties, patternProperties, $defs } = schema;
+  const inner = [
+    ...[items, anyOf, oneOf, allOf].flat(),
+    ...(typeof additionalProperties === "object" ? [additionalProperties] : []),
+    ...Object.values(patternProperties ?? {}),
+    ...Object.values($defs ?? {}),
+  ];
   for (const child of inner) problems.push(...parameterProblems(child, prefix));
   return problems;
 }
