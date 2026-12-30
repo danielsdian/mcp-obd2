@@ -74,7 +74,7 @@ Code from others is not merged yet (see [license of contributions](#license-of-c
 | TypeScript and JavaScript | [Biome](https://biomejs.dev) recommended rules and formatter ([`server/biome.json`](server/biome.json)), TypeScript `strict` | The `lint` (formatter) and `server` (types) jobs in CI; lint rules on Codacy |
 | Kotlin | [ktlint](https://pinterest.github.io/ktlint/) default style (`ktlint_official`), based on the [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html) | `gradle check` |
 
-Contributions follow these styles; CI fails otherwise. An exception is rare and explained in a comment where it happens. `npm run format` in `server/` and `gradle ktlintFormat` in `android/` fix most findings.
+Contributions follow these styles; the required checks fail otherwise. An exception is rare and explained in a comment where it happens. `npm run format` in `server/` and `gradle ktlintFormat` in `android/` fix most findings.
 
 ## Test policy
 
