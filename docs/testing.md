@@ -25,15 +25,14 @@
 | `database` | Schema tests on PostgreSQL 18 |
 | `android core` | Kotlin tests, coverage minimum and ktlint |
 | `repeatable build` | Server, npm package and Kotlin module built twice give identical files (`scripts/check-repeatable-build.sh`) |
-| `lint` | Biome and zizmor |
-| `markdown` | markdownlint |
+| `lint` | Biome formatter, zizmor and the container image build |
 | `reuse` | SPDX/REUSE compliance |
 | `DCO` | Sign-off on every commit of a pull request (Dependabot exempt) |
 | `DCO (commit on main)` | The squash commit kept a person's sign-off |
 | `dependency review` | New vulnerable dependencies |
 | `analyze` (`codeql.yml`) | CodeQL on Actions, TypeScript and Kotlin |
 | `SonarQube` (`sonarcloud.yml`) | Analysis with coverage; its quality gate is required to merge |
-| `Codacy Static Code Analysis` (Codacy app) | Static analysis of the changes, without coverage; required to merge |
+| `Codacy Static Code Analysis` (Codacy app) | Static analysis of the changes, including Biome lint rules and markdownlint, without coverage; required to merge |
 
 Scorecard runs after merge and weekly, and publishes its score. CodeQL runs from `codeql.yml` on pull requests, pushes to `main` and weekly, with a manual Gradle build for Kotlin. Kotlin stays at 2.4.x until CodeQL supports a newer version.
 
