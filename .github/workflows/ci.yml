@@ -192,23 +192,13 @@ jobs:
           cache-dependency-path: server/package-lock.json
       - run: npm ci --ignore-scripts
         working-directory: server
-      - name: TypeScript and JavaScript (Biome)
-        run: npm run lint
+      # Lint rules (Biome) and markdownlint run on Codacy.
+      - name: TypeScript and JavaScript (Biome formatter and imports)
+        run: npx --no-install biome check --linter-enabled=false .
         working-directory: server
       # Keeps the release image buildable; nothing is pushed.
       - name: Container image
         run: docker build -f server/Dockerfile .
-
-  markdown:
-    name: markdown
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
-        with:
-          globs: "**/*.md"
 
   reuse:
     name: reuse

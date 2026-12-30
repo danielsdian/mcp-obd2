@@ -35,7 +35,15 @@ The server and the app have no credentials yet. Per-device upload tokens are pla
 
 **Dependencies.** Vulnerabilities follow the deadlines above, and licenses follow the [dependency rules](CONTRIBUTING.md#dependencies). No release is published with an open dependency vulnerability of moderate severity or higher, a dependency flagged as malware or one with a license that is not allowed. The only exception is a finding that does not affect this project, with the reason written when the alert is dismissed and in the release notes.
 
-**Static analysis** (CodeQL, SonarQube Cloud, zizmor, Biome, ktlint) runs on every pull request. A change must not be merged with a failing zizmor, Biome or ktlint check, a failing SonarQube Cloud quality gate, a CodeQL error, or a CodeQL security alert rated high or critical. Medium security alerts are fixed or assessed within 60 days, lower ones when that code is next changed. A false positive or a finding that cannot be exploited is dismissed, or suppressed in the code, with a written reason.
+**Static analysis** (CodeQL, SonarQube Cloud, zizmor, Codacy with Biome, ktlint) runs on every pull request.
+
+Merging requires all of these:
+
+- passing zizmor, Biome format, Codacy and ktlint checks;
+- a passing SonarQube Cloud quality gate;
+- no CodeQL error, and no CodeQL security alert rated high or critical.
+
+Medium security alerts are fixed or assessed within 60 days, lower ones when that code is next changed. A false positive or a finding that cannot be exploited is dismissed, or suppressed in the code, with a written reason.
 
 ## What counts as a vulnerability
 
