@@ -5,7 +5,7 @@ import { MAX_DTCS, MAX_SAMPLES, parseBatch } from "../src/ingest.js";
 import { read } from "./helpers.js";
 
 /** The example published in the docs: the contract the Android app will be written against. */
-const example = () => JSON.parse(/```json\n([\s\S]*?)```/.exec(read("docs/data-format.md"))![1]);
+const example = () => JSON.parse(/```json\n([\s\S]*?)```/u.exec(read("docs/data-format.md"))![1]);
 
 const rejected = (change: (body: ReturnType<typeof example>) => void) => {
   const body = example();

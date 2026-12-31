@@ -12,11 +12,11 @@ const files = execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--
   .filter((f) => f && exists(f));
 
 const text = files.filter(
-  (f) => !/\.(png|jpg|ico|jar)$/.test(f) && !f.endsWith("package-lock.json") && f !== "LICENSE",
+  (f) => !/\.(png|jpg|ico|jar)$/u.test(f) && !f.endsWith("package-lock.json") && f !== "LICENSE",
 );
 
 describe("license headers", () => {
-  const code = files.filter((f) => /\.(ts|mjs|sh|kt|kts|sql)$/.test(f));
+  const code = files.filter((f) => /\.(ts|mjs|sh|kt|kts|sql)$/u.test(f));
 
   it("has code to check", () => {
     expect(code.length).toBeGreaterThan(10);
@@ -28,8 +28,8 @@ describe("license headers", () => {
       const start = lines[0].startsWith("#!") ? 1 : 0;
       // REUSE-IgnoreStart
       return !(
-        /^(\/\/|#|--) SPDX-License-Identifier: AGPL-3\.0-only$/.test(lines[start] ?? "") &&
-        /^(\/\/|#|--) Copyright \(C\) \d{4} /.test(lines[start + 1] ?? "")
+        /^(\/\/|#|--) SPDX-License-Identifier: AGPL-3\.0-only$/u.test(lines[start] ?? "") &&
+        /^(\/\/|#|--) Copyright \(C\) \d{4} /u.test(lines[start + 1] ?? "")
       );
       // REUSE-IgnoreEnd
     });
@@ -39,29 +39,29 @@ describe("license headers", () => {
 
 describe("no secrets or real vehicle data", () => {
   it("versions no environment file, trip log, database or keystore", () => {
-    const bad = files.filter((f) => /(^|\/)\.env$|\.(csv|db|sqlite|dump|jks|keystore|log)$/.test(f));
+    const bad = files.filter((f) => /(^|\/)\.env$|\.(csv|db|sqlite|dump|jks|keystore|log)$/u.test(f));
     expect(bad).toEqual([]);
   });
 
   it("has nothing that looks like a VIN", () => {
-    const vin = /\b(?=[A-HJ-NPR-Z0-9]*[A-HJ-NPR-Z])(?=[A-HJ-NPR-Z0-9]*\d)[A-HJ-NPR-Z0-9]{17}\b/;
+    const vin = /\b(?=[A-HJ-NPR-Z0-9]*[A-HJ-NPR-Z])(?=[A-HJ-NPR-Z0-9]*\d)[A-HJ-NPR-Z0-9]{17}\b/u;
     expect(text.filter((f) => vin.test(read(f)))).toEqual([]);
   });
 
   it("has no private key or token literal", () => {
-    const secret = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{30,}|\bsk-[A-Za-z0-9_-]{30,}/;
+    const secret = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{30,}|\bsk-[A-Za-z0-9_-]{30,}/u;
     expect(text.filter((f) => secret.test(read(f)))).toEqual([]);
   });
 });
 
 describe("supply chain", () => {
-  const workflows = files.filter((f) => /^\.github\/workflows\/.*\.yml$/.test(f));
+  const workflows = files.filter((f) => /^\.github\/workflows\/.*\.yml$/u.test(f));
 
   it("pins every GitHub Action to a full commit SHA", () => {
     const loose = workflows.flatMap((f) =>
-      [...read(f).matchAll(/^\s*(?:- )?uses:\s*(\S+)/gm)]
+      [...read(f).matchAll(/^\s*(?:- )?uses:\s*(\S+)/gmu)]
         .map((m) => m[1])
-        .filter((use) => !use.startsWith("./") && !/@[0-9a-f]{40}$/.test(use))
+        .filter((use) => !use.startsWith("./") && !/@[0-9a-f]{40}$/u.test(use))
         .map((use) => `${f}: ${use}`),
     );
     expect(workflows.length).toBeGreaterThan(0);
@@ -69,7 +69,7 @@ describe("supply chain", () => {
   });
 
   it("gives every workflow a read-only token by default", () => {
-    expect(workflows.filter((f) => !/^permissions:\n {2}contents: read$/m.test(read(f)))).toEqual([]);
+    expect(workflows.filter((f) => !/^permissions:\n {2}contents: read$/mu.test(read(f)))).toEqual([]);
   });
 });
 
@@ -97,7 +97,7 @@ describe("auto-merge", () => {
 
   it("leaves major Dependabot updates for review", () => {
     expect(dependabot).toContain("github.event.pull_request.user.login == 'dependabot[bot]'");
-    expect(dependabot.match(/version-update:semver-\w+/g)).toEqual([
+    expect(dependabot.match(/version-update:semver-\w+/gu)).toEqual([
       "version-update:semver-minor",
       "version-update:semver-patch",
     ]);
@@ -109,7 +109,7 @@ describe("documentation", () => {
     const broken = files
       .filter((f) => f.endsWith(".md"))
       .flatMap((f) =>
-        [...read(f).matchAll(/\]\((?!https?:|mailto:|#)([^)#\s]+)/g)]
+        [...read(f).matchAll(/\]\((?!https?:|mailto:|#)([^)#\s]+)/gu)]
           .map((m) => posix.normalize(posix.join(posix.dirname(f), m[1])))
           .filter((target) => !exists(target))
           .map((target) => `${f}: ${target}`),

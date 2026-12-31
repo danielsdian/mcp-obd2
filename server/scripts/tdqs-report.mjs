@@ -7,7 +7,7 @@
 
 const line = (text) =>
   String(text ?? "")
-    .replace(/\s+/g, " ")
+    .replace(/\s+/gu, " ")
     .trim();
 
 /** The findings of `tdqs lint`, which needs no key. */
@@ -59,7 +59,7 @@ export async function evaluate({ tools, apiKey, site, cli, report, log = console
     for (const text of scoreLines(score, tools.length)) report(text);
   } catch (error) {
     // The daily quota is shared with other repositories and is not a defect.
-    if (/\b429\b/.test(error.stderr ?? "")) {
+    if (/\b429\b/u.test(error.stderr ?? "")) {
       report("TDQS: daily quota of tdqs.dev used up; run the workflow again after 00:00 UTC.");
       return;
     }
