@@ -28,7 +28,7 @@ const table = (head, rows) => [
 
 const variables = readFileSync(join(SERVER, ".env.example"), "utf8")
   .split("\n")
-  .map((line) => /^([A-Z][A-Z0-9_]+)=(.*)$/.exec(line))
+  .map((line) => /^([A-Z][A-Z0-9_]+)=(.*)$/u.exec(line))
   .filter(Boolean)
   .map(([, name, value]) => [`\`${name}\``, value ? `\`${value}\`` : "-"]);
 

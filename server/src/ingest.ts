@@ -11,7 +11,7 @@ export const MAX_SAMPLES = 5_000;
 export const MAX_DTCS = 200;
 
 const timestamp = z.iso.datetime({ offset: false });
-const pidCode = z.string().regex(/^([0-9A-F]{2}|ATRV)$/);
+const pidCode = z.string().regex(/^([0-9A-F]{2}|ATRV)$/u);
 
 const session = z.strictObject({
   id: z.uuid(),
@@ -19,7 +19,7 @@ const session = z.strictObject({
   ended_at: timestamp.nullable(),
   adapter: z.string().max(64).optional(),
   protocol: z.string().max(8).optional(),
-  supported_pids: z.array(z.string().regex(/^[0-9A-F]{2}$/)).max(256),
+  supported_pids: z.array(z.string().regex(/^[0-9A-F]{2}$/u)).max(256),
 });
 
 const sample = z.strictObject({ ts: timestamp, pid: pidCode, value: z.number() });
@@ -27,7 +27,7 @@ const sample = z.strictObject({ ts: timestamp, pid: pidCode, value: z.number() }
 const dtc = z.strictObject({
   ts: timestamp,
   kind: z.enum(["stored", "pending", "permanent"]),
-  code: z.string().regex(/^[PCBU][0-3][0-9A-F]{3}$/),
+  code: z.string().regex(/^[PCBU][0-3][0-9A-F]{3}$/u),
 });
 
 export const batchSchema = z.strictObject({

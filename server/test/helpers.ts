@@ -13,7 +13,7 @@ export const exists = (path: string): boolean => existsSync(join(ROOT, path));
 export const tableRows = (markdown: string): string[][] =>
   markdown
     .split("\n")
-    .filter((line) => /^\| `/.test(line))
+    .filter((line) => /^\| `/u.test(line))
     .map((line) =>
       line
         .split("|")

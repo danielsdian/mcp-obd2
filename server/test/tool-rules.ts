@@ -11,7 +11,7 @@ export const MAX_DESCRIPTION = 2_000;
 export const MAX_PARAMETER_DESCRIPTION = 300;
 
 /** A parameter is a target when one of the words of its name is one of these: `base_url`, `tableName`. */
-const TARGET = /^(url|uri|path|sql|table|command|endpoint)s?$/;
+const TARGET = /^(url|uri|path|sql|table|command|endpoint)s?$/u;
 /** Keywords that hold data rather than schemas. */
 const DATA = new Set(["default", "examples", "const", "enum"]);
 /** Keywords whose keys are names the author chose, such as a definition called `default`, never keywords. */
@@ -41,11 +41,11 @@ function leftOpen(schema: Record<string, unknown>): boolean {
 const words = (name: string) =>
   name
     // A plural acronym is one word: `targetURLs` reads as `targetUrls`.
-    .replace(/[A-Z]{2,}s(?![a-z])/g, (run) => run.charAt(0) + run.slice(1).toLowerCase())
-    .replace(/([a-z0-9])([A-Z])|([A-Z])([A-Z][a-z])/g, "$1$3 $2$4")
+    .replace(/[A-Z]{2,}s(?![a-z])/gu, (run) => run.charAt(0) + run.slice(1).toLowerCase())
+    .replace(/([a-z0-9])([A-Z])|([A-Z])([A-Z][a-z])/gu, "$1$3 $2$4")
     .toLowerCase()
     // Digits separate words too, so that `url2` is still a URL.
-    .split(/[^a-z]+/);
+    .split(/[^a-z]+/u);
 
 /** Problems of one named parameter; `name` carries the parents, as in `filter.url`. */
 function namedProblems(name: string, field: string, definition: { description?: string }): string[] {
@@ -81,7 +81,7 @@ function parameterProblems(node: unknown, prefix = ""): string[] {
 /** What is wrong with one tool definition, as a client sees it. An empty list means it passes. */
 export function toolProblems(tool: Tool): string[] {
   const problems: string[] = [];
-  if (!/^[a-z]+(_[a-z0-9]+)+$/.test(tool.name)) problems.push("name is not snake_case verb_object");
+  if (!/^[a-z]+(_[a-z0-9]+)+$/u.test(tool.name)) problems.push("name is not snake_case verb_object");
 
   const length = tool.description?.trim().length ?? 0;
   if (length <= 20) problems.push("description is missing or too short");
