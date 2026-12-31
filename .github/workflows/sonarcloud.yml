@@ -16,6 +16,8 @@ jobs:
   sonarqube:
     name: SonarQube
     runs-on: ubuntu-latest
+    env:
+      HAS_CODACY_TOKEN: ${{ secrets.CODACY_PROJECT_TOKEN != '' }}
     # Fork pull requests get no OIDC token, so only same-repository ones run.
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
@@ -74,23 +76,28 @@ jobs:
             -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
 
       # Coverage reports from this job also go to Codacy. The reporter is pinned by
-      # version and SHA-512; without the secret the step is skipped, and an upload
-      # failure never blocks the pull request.
-      - name: Upload coverage to Codacy
+      # version and SHA-512, and only the upload step sees the token. Without the
+      # secret both steps are skipped; a failure never blocks the pull request.
+      - name: Download the Codacy coverage reporter
+        id: codacy-reporter
+        if: env.HAS_CODACY_TOKEN == 'true'
         continue-on-error: true
         env:
-          CODACY_PROJECT_TOKEN: ${{ secrets.CODACY_PROJECT_TOKEN }}
           CODACY_REPORTER_VERSION: 14.1.4
           CODACY_REPORTER_SHA512: ee76fd2bff8cea8c1e2230390c99532fcf04e5dfae750b1bfb58699539cbc2d8e319d27dce230a72addb1277302957e026a9de9f2666027609560b96fea7cca7
-          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          if [ -z "$CODACY_PROJECT_TOKEN" ]; then
-            echo "::notice::No CODACY_PROJECT_TOKEN secret; coverage not sent to Codacy."
-            exit 0
-          fi
           bin="$RUNNER_TEMP/codacy-coverage-reporter"
           curl --proto '=https' --tlsv1.2 -fsSL -o "$bin" \
             "https://artifacts.codacy.com/bin/codacy-coverage-reporter/$CODACY_REPORTER_VERSION/codacy-coverage-reporter-linux"
           echo "$CODACY_REPORTER_SHA512  $bin" | sha512sum -c -
           chmod +x "$bin"
+
+      - name: Upload coverage to Codacy
+        if: steps.codacy-reporter.outcome == 'success'
+        continue-on-error: true
+        env:
+          CODACY_PROJECT_TOKEN: ${{ secrets.CODACY_PROJECT_TOKEN }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          bin="$RUNNER_TEMP/codacy-coverage-reporter"
           "$bin" report --commit-uuid "$COMMIT_SHA" -r server/coverage/lcov.info -r android/core/build/reports/kover/report.xml
