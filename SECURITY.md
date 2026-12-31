@@ -23,6 +23,7 @@ Include the commit, what is affected, steps to reproduce and the impact. Never s
 | `GITHUB_TOKEN` | Workflows; issued by GitHub for each job and expires with it | Not stored |
 | `AUTO_MERGE_TOKEN` | Enabling auto-merge so that CI also runs on `main` | GitHub Actions and Dependabot encrypted secrets |
 | `RELEASE_PLEASE_CLIENT_ID`, `RELEASE_PLEASE_APP_PRIVATE_KEY` | GitHub App that opens the release pull request and creates the tag; the workflow mints a short-lived token limited to contents and pull requests | GitHub Actions encrypted secrets |
+| `CODACY_PROJECT_TOKEN` | Repository API token that uploads coverage to Codacy, valid for at most one year | GitHub Actions encrypted secrets |
 
 The server and the app have no credentials yet. Per-device upload tokens are planned, and the server will store only their hashes.
 
