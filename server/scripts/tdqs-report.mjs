@@ -7,7 +7,7 @@
 
 const line = (text) =>
   String(text ?? "")
-    .replace(/\s+/gu, " ")
+    .replaceAll(/\s+/gu, " ")
     .trim();
 
 /** The findings of `tdqs lint`, which needs no key. */
