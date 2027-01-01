@@ -41,8 +41,8 @@ function leftOpen(schema: Record<string, unknown>): boolean {
 const words = (name: string) =>
   name
     // A plural acronym is one word: `targetURLs` reads as `targetUrls`.
-    .replace(/[A-Z]{2,}s(?![a-z])/gu, (run) => run.charAt(0) + run.slice(1).toLowerCase())
-    .replace(/([a-z0-9])([A-Z])|([A-Z])([A-Z][a-z])/gu, "$1$3 $2$4")
+    .replaceAll(/[A-Z]{2,}s(?![a-z])/gu, (run) => run.charAt(0) + run.slice(1).toLowerCase())
+    .replaceAll(/([a-z0-9])([A-Z])|([A-Z])([A-Z][a-z])/gu, "$1$3 $2$4")
     .toLowerCase()
     // Digits separate words too, so that `url2` is still a URL.
     .split(/[^a-z]+/u);
