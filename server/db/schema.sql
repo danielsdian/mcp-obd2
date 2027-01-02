@@ -135,13 +135,13 @@ union all
 select
     performed_on,
     odometer_km,
-    'service'
+    'service' as origin
 from service_record
 where voided_at is null and odometer_km is not null
 union all
 select
     filled_on,
     odometer_km,
-    'refueling'
+    'refueling' as origin
 from refueling
 where voided_at is null;
